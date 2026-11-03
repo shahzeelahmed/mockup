@@ -1,4 +1,5 @@
 import 'frappe-ui/style.css'
+import './global.css'
 import { createApp } from 'vue'
 import Mockup from '@mockup/Mockup.vue'
 

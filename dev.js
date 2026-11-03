@@ -63,7 +63,13 @@ config.plugins.push({ name: 'workspace-gallery', configureServer(server) {
     if (file.endsWith('/design.json') || file.endsWith('/notes.md') || file.endsWith('/inspo.json')) writeGallery(root)
   })
 } })
+const watch = {
+  usePolling: true,
+  interval: 300,
+  ignored: ['**/.dist/**', '**/.vite-cache/**', '**/.trash/**', '**/mockup.html', '**/gallery.html'],
+}
+
 const server = await createServer({ ...config, server: { host: '127.0.0.1', port: 4818, strictPort: true,
-  fs: { allow: [root] } } })
+  fs: { allow: [root] }, watch } })
 await server.listen()
 console.log(`Gallery: http://127.0.0.1:4818/mockups/\nLive ${slug}: http://127.0.0.1:4818/`)

@@ -13,6 +13,7 @@ export const descriptions = {
 }
 export const order = ['guided-setup', 'setup-preview-premium', 'workflow-inspector', 'workflow-blocks', 'command-palette', 'lead-deal-workspace']
 export const statuses = ['exploring', 'selected', 'superseded', 'implemented']
+export const sortOptions = [{ label: 'Newest', value: 'newest' }, { label: 'A–Z', value: 'name' }]
 export const statusOptions = [{ label: 'All statuses', value: '' }, ...statuses.map(value => ({ label: value[0].toUpperCase() + value.slice(1), value }))]
 export const previewConfig = {
   'guided-setup': { selector: '[class~="h-[800px]"]', width: 1280, height: 800 },
@@ -42,5 +43,7 @@ function rank(id) { return order.includes(id) ? order.indexOf(id) : order.length
 function makeProject(id, history) {
   history.sort((a, b) => b.version - a.version)
   const current = history.find(round => round.status === 'selected') || history[0]
-  return { id, history, current, title: titleCase(current.title), description: descriptions[id] || current.objective || 'Explore the latest design and its saved iterations.' }
+  const updatedAt = Math.max(...history.map(round => round.createdAt || 0))
+
+  return { id, history, current, updatedAt, title: titleCase(current.title), description: descriptions[id] || current.objective || 'Explore the latest design and its saved iterations.' }
 }

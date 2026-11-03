@@ -2,6 +2,16 @@ import frappeUIPreset, { content as frappeUIContent } from 'frappe-ui/tailwind'
 
 export default {
   presets: [frappeUIPreset],
+  theme: {
+    extend: {
+      backgroundColor: {
+        'surface-gray-0': 'var(--surface-gray-0)',
+      },
+      borderColor: {
+        'outline-gray-1.5': 'var(--outline-gray-1-5)',
+      },
+    },
+  },
   content: [
     `${process.env.MOCKUP_DIR}/**/*.{vue,js}`,
     ...frappeUIContent,

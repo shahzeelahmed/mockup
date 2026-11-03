@@ -1,0 +1,38 @@
+:root {
+  --surface-gray-0: color-mix(in srgb, var(--surface-gray-1) 50%, transparent);
+  --outline-gray-1-5: color-mix(in srgb, var(--outline-gray-1) 50%, var(--outline-gray-2));
+}
+
+[data-theme='dark'] {
+  --surface-gray-0: color-mix(in srgb, var(--surface-gray-1) 30%, transparent);
+}
+
+body {
+  background: var(--surface-base);
+  color: var(--ink-gray-9);
+}
+
+.truncate {
+  overflow: clip visible;
+}
+
+html .dialog-content,
+html .dialog-content .bg-surface-elevation-1 {
+  background: var(--surface-base);
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+.fade-in {
+  animation: fade-in 0.25s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in {
+    animation: none;
+  }
+}
