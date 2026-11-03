@@ -1,7 +1,7 @@
 <template>
   <Dialog v-model="open" :title="title" :size="mode === 'compare' || mode === 'preview' ? '7xl' : '3xl'">
     <template #title>
-      <div class="dialog-title"><h3 class="text-2xl-semibold leading-6 text-ink-gray-8">{{ title }}</h3><Badge v-if="mode === 'preview'" theme="blue" :label="`Round ${round.version} · ${titleCase(round.status)}`" /><Switch v-if="mode === 'compare' || mode === 'preview'" v-model="grid" class="ml-auto mr-2" label="Grid" size="sm" control-position="start" /><Tabs v-if="mode === 'compare' || mode === 'preview'" v-model="layout" aria-label="Design layout"><TabList variant="subtle" size="sm"><TabTrigger value="stack"><template #prefix><span class="lucide-rows-2 size-3.5" /></template>Vertical</TabTrigger><TabTrigger value="row"><template #prefix><span class="lucide-columns-2 size-3.5" /></template>Horizontal</TabTrigger></TabList></Tabs><Button v-if="mode === 'compare' || mode === 'preview'" variant="ghost" :icon="maximized ? 'lucide-minimize-2' : 'lucide-maximize-2'" :aria-label="maximized ? 'Exit full screen' : 'Full screen'" @click="maximized = !maximized" /></div>
+      <div class="dialog-title"><h3 class="text-2xl-semibold leading-6 text-ink-gray-8">{{ title }}</h3><Badge v-if="mode === 'preview'" theme="blue" :label="`Round ${round.version} · ${titleCase(round.status)}`" /><Switch v-if="mode === 'compare' || mode === 'preview'" v-model="grid" class="ml-auto mr-2" label="Grid" size="sm" control-position="start" /><Tabs v-if="mode === 'compare' || mode === 'preview'" v-model="layout" aria-label="Design layout"><TabList variant="subtle" size="sm"><TabTrigger value="stack"><template #prefix><span class="lucide-rows-2 size-3.5" /></template>Vertical</TabTrigger><TabTrigger value="row"><template #prefix><span class="lucide-columns-2 size-3.5" /></template>Horizontal</TabTrigger></TabList></Tabs><Button v-if="mode === 'compare' || mode === 'preview'" variant="ghost" :icon="maximized ? 'lucide-minimize-2' : 'lucide-maximize-2'" :aria-label="maximized ? 'Exit full screen' : 'Full screen'" @click="toggleMaximized" /></div>
     </template>
     <template #default>
       <template v-if="mode === 'preview'"><iframe class="full-preview" :src="previewUrl(round)" :title="`${round.title} preview`" @load="syncFrameTheme" /></template>
@@ -55,7 +55,20 @@ function applyGrid(frame) {
   root.toggleAttribute('data-gallery-grid', grid.value)
   root.style.setProperty('--gallery-zoom', String(Math.min(1, zoom)))
 }
-watch([layout, grid, maximized], () => nextTick(() => frames().forEach(applyGrid)))
+watch([layout, grid], () => nextTick(() => frames().forEach(applyGrid)))
+watch(maximized, () => setTimeout(() => frames().forEach(applyGrid), 340))
+function toggleMaximized() {
+  const panel = document.querySelector('.dialog-content')
+  const first = panel?.getBoundingClientRect()
+  maximized.value = !maximized.value
+  if (!panel || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  nextTick(() => {
+    const last = panel.getBoundingClientRect()
+    const from = `translate(${first.left - last.left}px, ${first.top - last.top}px) scale(${first.width / last.width}, ${first.height / last.height})`
+    panel.classList.add('resizing')
+    panel.animate([{ transform: from }, { transform: 'none' }], { duration: 320, easing: 'cubic-bezier(.23, 1, .32, 1)' }).finished.finally(() => panel.classList.remove('resizing'))
+  })
+}
 let notesRequest = 0
 const title = computed(() => mode.value === 'compare' ? `Compare ${project.value?.title}` : mode.value === 'notes' ? `Round ${round.value?.version} notes` : mode.value === 'command' ? 'Live preview' : titleCase(round.value?.title || 'Preview'))
 const roundOptions = computed(() => project.value?.history.filter(item => item.built).map(item => ({ value: item.slug, label: `Round ${item.version} · ${titleCase(item.status)}` })) || [])

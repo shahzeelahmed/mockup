@@ -1,6 +1,7 @@
 import { build } from 'vite'
 
 import { mockupConfig } from './config.js'
+import { writeThumbnails } from './thumbnails.js'
 import { writeGallery } from './workspace.js'
 
 const root = import.meta.dir
@@ -36,6 +37,12 @@ html = html.replace('<title>Mockup</title>', `<title>${slug}</title>`)
 const out = `${mockupDir}/mockup.html`
 
 await Bun.write(out, html)
+try {
+  await writeThumbnails([mockupDir])
+} catch (error) {
+  await Promise.all(['dark', 'light'].map((theme) => Bun.file(`${mockupDir}/thumbnail-${theme}.webp`).delete().catch(() => {})))
+  console.warn(`Thumbnails skipped: ${error.message}`)
+}
 console.log(`${out} (${Math.round(html.length / 1024)} KB)`)
 
 await writeGallery(root)

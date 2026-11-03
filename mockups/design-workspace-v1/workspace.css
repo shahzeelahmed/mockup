@@ -11,7 +11,7 @@ body { margin: 0; background: var(--surface-base); color: var(--ink-gray-9); }
 .sort-control { width: 128px; flex-shrink: 0; }
 .workspace-count { margin: 0 8px; color: var(--ink-gray-5); font-size: 12px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-.project-card { min-width: 0; background: var(--surface-gray-1); border: 1px solid var(--outline-gray-1); border-radius: 10px; overflow: hidden; animation: gallery-enter 180ms ease-out both; animation-delay: var(--entry-delay); }
+.project-card { min-width: 0; background: var(--surface-gray-1); border: 1px solid var(--outline-gray-1); border-radius: 10px; overflow: hidden; animation: card-enter 400ms cubic-bezier(.23, 1, .32, 1) both; animation-delay: var(--entry-delay); }
 .cover-link { display: block; position: relative; margin: 16px 16px 0; border-radius: 6px; overflow: hidden; color: var(--ink-gray-7); }
 .design-cover { width: 100%; aspect-ratio: 1.82; background: var(--surface-gray-1); position: relative; overflow: hidden; }
 .design-cover iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: top left; pointer-events: none; opacity: 0; }
@@ -53,13 +53,15 @@ body { margin: 0; background: var(--surface-base); color: var(--ink-gray-9); }
 .inspo-tags { font-size: 12px; }
 .quiet-link:focus-visible, .cover-link:focus-visible { outline: 2px solid var(--outline-gray-4); outline-offset: 3px; }
 @keyframes gallery-enter { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes card-enter { from { opacity: 0; transform: translateY(8px) scale(.985); } }
 @media (max-width: 1100px) { .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .workspace-heading { gap: 24px; } }
 @media (max-width: 650px) { .design-workspace { padding: 0 16px 24px; } .workspace-header { align-items: flex-start; padding: 16px 0; gap: 12px; } .workspace-heading { flex-direction: column; align-items: flex-start; gap: 16px; } .workspace-heading h1 { font-size: 20px; line-height: 28px; } .workspace-toolbar { flex-wrap: wrap; gap: 8px; } .search-control { flex-basis: 100%; } .workspace-count { flex: 1; } .status-control { width: 144px; } .sort-control { width: 112px; } .project-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; } .comparison { grid-template-columns: 1fr; } .comparison iframe { height: 55vh; } }
 @media (prefers-reduced-motion: reduce) { .project-card { animation: none; } .design-workspace *, .design-workspace *::before, .design-workspace *::after { transition: none !important; } }
 .workspace-heading h1 { display: flex; align-items: center; gap: 8px; }
 .brand-mark { width: 24px; height: 24px; flex-shrink: 0; color: var(--ink-gray-9); transition: transform 180ms ease; } .workspace-heading h1:hover .brand-mark { transform: rotate(-6deg) scale(1.05); }
 .dialog-title { display: flex; align-items: center; gap: 8px; }
-.dialog-maximized .dialog-content { max-width: none; width: calc(100vw - 32px); margin: 0; transition: max-width 180ms ease; }
+.dialog-content { transform-origin: top left; }
+.dialog-maximized .dialog-content { max-width: calc(100vw - 32px); margin: 0; }
 .dialog-maximized .full-preview, .dialog-maximized .comparison iframe { height: calc(100vh - 150px); }
 .workspace-toolbar input, .workspace-toolbar input:hover, .workspace-toolbar [data-slot="trigger"], .workspace-toolbar [data-slot="trigger"]:hover { background: var(--surface-gray-1); border-color: transparent; }
 .workspace-toolbar input:focus, .workspace-toolbar [data-slot="trigger"]:focus-visible { border-color: var(--outline-gray-3); }
@@ -83,3 +85,29 @@ body { margin: 0; background: var(--surface-base); color: var(--ink-gray-9); }
 @property --fade-bottom { syntax: '<length>'; inherits: false; initial-value: 0px; }
 .full-preview, .comparison iframe { mask-image: linear-gradient(to bottom, transparent, #000 var(--fade-top), #000 calc(100% - var(--fade-bottom)), transparent); transition: opacity 260ms ease-out, transform 320ms cubic-bezier(.23, 1, .32, 1), --fade-top 150ms ease, --fade-bottom 150ms ease; }
 @media (prefers-reduced-motion: reduce) { .full-preview, .comparison iframe { transition: opacity 150ms; } }
+:root { --gallery-ease: cubic-bezier(.23, 1, .32, 1); }
+.workspace-header { animation: gallery-enter 220ms var(--gallery-ease) both; }
+.workspace-toolbar { animation: gallery-enter 220ms var(--gallery-ease) 40ms both; }
+.inspo-card { animation: gallery-enter 180ms ease-out both; }
+.workspace-empty { animation: gallery-enter 220ms var(--gallery-ease) both; }
+.project-card, .inspo-card { transition: border-color 180ms ease; }
+.project-card:hover, .inspo-card:hover { border-color: var(--outline-gray-3); }
+.design-cover { transition: transform 320ms var(--gallery-ease); }
+.cover-link:hover .design-cover { transform: scale(1.015); }
+.cover-link:active .design-cover { transform: scale(.995); transition-duration: 120ms; }
+.cover-open { transform: translateY(4px); transition: opacity 150ms ease, transform 180ms var(--gallery-ease); }
+.cover-link:hover .cover-open, .cover-link:focus-visible .cover-open { transform: none; }
+.workspace-toolbar input, .workspace-toolbar [data-slot="trigger"] { transition: border-color 150ms ease, background-color 150ms ease; }
+.round-item { transition: background-color 150ms ease, transform 120ms ease; }
+.round-item:active { transform: scale(.98); }
+@media (prefers-reduced-motion: reduce) {
+  .workspace-header, .workspace-toolbar, .inspo-card, .workspace-empty { animation: none; }
+  .round-item, .design-cover, .cover-open { transition: none; transform: none; }
+}
+.inspo-card { animation: card-enter 400ms cubic-bezier(.23, 1, .32, 1) both; }
+@supports (animation-timeline: view()) {
+  .project-grid > :nth-child(n + 10) { animation: card-enter linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; animation-delay: 0s; }
+}
+@media (prefers-reduced-motion: reduce) { .project-card, .inspo-card, .project-grid > * { animation: none !important; } }
+.resizing .full-preview, .resizing .comparison iframe { visibility: hidden; }
+.cover-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }

@@ -51,6 +51,29 @@ config.plugins.push({ name: 'workspace-gallery', configureServer(server) {
         return response.end(error.message)
       }
     }
+    const upload = pathname.match(/^\/mockups\/api\/thumbnails\/([a-z0-9-]+)\/(dark|light)$/)
+    if (request.method === 'POST' && upload) {
+      const [, round, theme] = upload
+      const bytes = Buffer.concat(await Array.fromAsync(request))
+      if (!(await Bun.file(`${root}/mockups/${round}/mockup.html`).exists()) || bytes.length > 2_000_000) {
+        response.statusCode = 400
+        return response.end()
+      }
+      await Bun.write(`${root}/mockups/${round}/thumbnail-${theme}.webp`, bytes)
+      response.statusCode = 204
+      return response.end()
+    }
+    const thumbnail = pathname.match(/^\/mockups\/([a-z0-9-]+)\/thumbnail-(dark|light)\.webp$/)
+    if (thumbnail) {
+      const image = Bun.file(`${root}/mockups/${thumbnail[1]}/thumbnail-${thumbnail[2]}.webp`)
+      if (!(await image.exists())) {
+        response.statusCode = 404
+        return response.end()
+      }
+      response.setHeader('Content-Type', 'image/webp')
+      response.setHeader('Cache-Control', 'no-cache')
+      return response.end(await image.bytes())
+    }
     const target = pathname === '/mockups/' ? 'index.html' : decodeURIComponent(pathname.slice(9))
     if (!/^(index|[a-z0-9-]+\/mockup)\.html$/.test(target)) return next()
     const file = Bun.file(`${root}/mockups/${target}`)
@@ -66,7 +89,7 @@ config.plugins.push({ name: 'workspace-gallery', configureServer(server) {
 const watch = {
   usePolling: true,
   interval: 300,
-  ignored: ['**/.dist/**', '**/.vite-cache/**', '**/.trash/**', '**/mockup.html', '**/gallery.html'],
+  ignored: ['**/.dist/**', '**/.vite-cache/**', '**/.trash/**', '**/mockup.html', '**/gallery.html', '**/*.webp'],
 }
 
 const server = await createServer({ ...config, server: { host: '127.0.0.1', port: 4818, strictPort: true,

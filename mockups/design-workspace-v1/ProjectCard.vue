@@ -1,10 +1,11 @@
 <template>
-  <article class="project-card" :aria-labelledby="`title-${project.id}`" :style="{ '--entry-delay': `${Math.min(index, 5) * 35}ms` }">
-    <a class="cover-link" :href="previewUrl(project.current)" :aria-label="`Open ${project.title} preview`" @click.prevent="$emit('preview', project.current)">
+  <article ref="card" class="project-card" :aria-label="project.title" :style="{ '--entry-delay': `${Math.min(index, 8) * 50}ms`, minHeight: visible ? undefined : `${height}px` }">
+    <template v-if="visible">
+    <a class="cover-link fade-in" :href="previewUrl(project.current)" :aria-label="`Open ${project.title} preview`" @click.prevent="$emit('preview', project.current)">
       <Preview :round="project.current" :theme="theme" />
       <span class="cover-open"><span class="lucide-arrow-up-right size-4" />Open preview</span>
     </a>
-    <div class="project-content">
+    <div class="project-content fade-in">
       <div class="project-title-row">
         <h2 :id="`title-${project.id}`">{{ project.title }}</h2>
         <Popover align="end" :offset="6">
@@ -31,15 +32,29 @@
       <p class="project-meta"><span>Round {{ project.current.version }}</span><span class="meta-divider">·</span><span class="status-dot" :class="project.current.status" />{{ titleCase(project.current.status) }}<span v-if="project.current.selectedVariant" class="selected-variant">{{ project.current.selectedVariant }}</span><Button v-if="project.history.filter(round => round.built).length > 1" class="compare-link" size="xs" label="Compare" icon-left="lucide-columns-2" @click="$emit('compare', project)" /></p>
       <p class="project-description">{{ project.description }}</p>
     </div>
+    </template>
   </article>
 </template>
 <script setup>
-import { computed } from 'vue'
+import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { Badge, Button, Dropdown, Popover } from 'frappe-ui'
 import Preview from './Preview.vue'
 import { previewUrl, titleCase } from './data'
 const props = defineProps({ project: { type: Object, required: true }, theme: { type: String, default: 'dark' }, index: { type: Number, default: 0 } })
 const emit = defineEmits(['preview', 'compare', 'notes', 'command', 'delete'])
+const card = ref(null), visible = ref(false), height = ref(440)
+let observer
+
+onMounted(() => {
+  observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting && visible.value) height.value = card.value.offsetHeight
+
+    visible.value = entry.isIntersecting
+  }, { rootMargin: '400px 0px' })
+  observer.observe(card.value)
+})
+
+onUnmounted(() => observer?.disconnect())
 const menu = computed(() => [
   { label: 'Round notes', icon: 'lucide-file-text', onClick: () => emit('notes', props.project.current) },
   { label: 'Live preview command', icon: 'lucide-terminal', onClick: () => emit('command', props.project.current) },
