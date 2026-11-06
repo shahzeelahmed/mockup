@@ -36,3 +36,30 @@ html .dialog-content .bg-surface-elevation-1 {
     animation: none;
   }
 }
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+*:hover {
+  scrollbar-color: var(--outline-gray-3) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: transparent;
+  border-radius: 9999px;
+}
+
+:hover::-webkit-scrollbar-thumb {
+  background-color: var(--outline-gray-3);
+}

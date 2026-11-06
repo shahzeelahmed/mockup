@@ -82,6 +82,8 @@ iterations (Oct 2026). Approved references:
 - Show 3 to 6 labelled variants side by side with the current UI as reference, each in all
   relevant states.
 - Save every round as a new `-vN` mockup; never overwrite earlier ones.
+- Mockup pages paint `html, body` with `--surface-base`, the same as the app and gallery. The workspace index.html sets no background, so a round must set it itself.
+- Scrollbars come from `global.css`: thin, hidden until hover. Rounds never restyle scrollbars or show native ones.
 - Small details get noticed: a 1 to 2px gap or seam is called out. Check joins at 3 to 4x
   zoom and reset the zoom afterwards.
 - "Implement it" during a mockup session means the mockup tool, unless the user says CRM/repo.

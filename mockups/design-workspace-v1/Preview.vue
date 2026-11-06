@@ -20,7 +20,7 @@ function syncTheme() {
   if (!doc) return
   doc.documentElement.setAttribute('data-theme', props.theme)
   doc.documentElement.style.colorScheme = props.theme
-  doc.body.style.background = 'var(--surface-gray-1)'
+  doc.body.style.background = 'var(--surface-base)'
 }
 function fit() {
   const size = config()

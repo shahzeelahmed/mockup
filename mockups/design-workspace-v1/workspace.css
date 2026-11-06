@@ -39,10 +39,11 @@ body { margin: 0; background: var(--surface-base); color: var(--ink-gray-9); }
 .workspace-empty > span, .workspace-empty p { color: var(--ink-gray-5); }
 .workspace-empty h2 { font-size: 18px; font-weight: 600; }
 .workspace-empty p { font-size: 14px; max-width: 360px; line-height: 1.5; }
-.full-preview { display: block; width: 100%; height: 70vh; border: 0; border-radius: 6px; background: var(--surface-gray-1); }
+.preview-frame { padding: 12px; border-radius: 10px; background: var(--surface-gray-1); }
+.full-preview { display: block; width: 100%; height: 70vh; border: 0; border-radius: 6px; background: var(--surface-base); }
 .comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .comparison section { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
-.comparison iframe { width: 100%; height: 68vh; border: 0; border-radius: 6px; background: var(--surface-gray-1); }
+.comparison iframe { display: block; width: 100%; height: 68vh; border: 0; border-radius: 6px; background: var(--surface-base); }
 .notes-content { max-height: 65vh; overflow: auto; }
 .notes-content pre { white-space: pre-wrap; font-family: inherit; font-size: 14px; line-height: 1.5; color: var(--ink-gray-7); }
 .command-content { display: flex; flex-direction: column; gap: 16px; align-items: start; font-size: 14px; line-height: 1.5; color: var(--ink-gray-6); }

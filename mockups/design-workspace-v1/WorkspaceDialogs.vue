@@ -4,11 +4,11 @@
       <div class="dialog-title"><h3 class="text-2xl-semibold leading-6 text-ink-gray-8">{{ title }}</h3><Badge v-if="mode === 'preview'" theme="blue" :label="`Round ${round.version} · ${titleCase(round.status)}`" /><Switch v-if="mode === 'compare' || mode === 'preview'" v-model="grid" class="ml-auto mr-2" label="Grid" size="sm" control-position="start" /><Tabs v-if="mode === 'compare' || mode === 'preview'" v-model="layout" aria-label="Design layout"><TabList variant="subtle" size="sm"><TabTrigger value="stack"><template #prefix><span class="lucide-rows-2 size-3.5" /></template>Vertical</TabTrigger><TabTrigger value="row"><template #prefix><span class="lucide-columns-2 size-3.5" /></template>Horizontal</TabTrigger></TabList></Tabs><Button v-if="mode === 'compare' || mode === 'preview'" variant="ghost" :icon="maximized ? 'lucide-minimize-2' : 'lucide-maximize-2'" :aria-label="maximized ? 'Exit full screen' : 'Full screen'" @click="toggleMaximized" /></div>
     </template>
     <template #default>
-      <template v-if="mode === 'preview'"><iframe class="full-preview" :src="previewUrl(round)" :title="`${round.title} preview`" @load="syncFrameTheme" /></template>
+      <template v-if="mode === 'preview'"><div class="preview-frame"><iframe class="full-preview" :src="previewUrl(round)" :title="`${round.title} preview`" @load="syncFrameTheme" /></div></template>
       <div v-else-if="mode === 'compare'" class="comparison">
         <section v-for="(_, index) in choices" :key="index">
           <FormControl type="select" :aria-label="`Comparison ${index + 1} round`" v-model="choices[index]" :options="roundOptions" />
-          <iframe :key="choices[index]" :src="`/mockups/${choices[index]}/mockup.html`" :title="`Comparison ${index + 1} preview`" @load="syncFrameTheme" />
+          <div class="preview-frame"><iframe :key="choices[index]" :src="`/mockups/${choices[index]}/mockup.html`" :title="`Comparison ${index + 1} preview`" @load="syncFrameTheme" /></div>
         </section>
       </div>
       <div v-else-if="mode === 'notes'" class="notes-content"><p v-if="loading" role="status">Loading round notes…</p><p v-else-if="error" role="alert">{{ error }}</p><pre v-else>{{ notes }}</pre></div>
@@ -101,7 +101,7 @@ async function copyCommand() {
 function syncFrameTheme(event) {
   const frame = event.target.contentDocument
   frame?.documentElement.setAttribute('data-theme', props.theme)
-  if (frame?.body) frame.body.style.background = 'var(--surface-gray-1)'
+  if (frame?.body) frame.body.style.background = 'var(--surface-base)'
   applyGrid(event.target)
   trackFade(event.target)
   event.target.classList.add('loaded')
