@@ -28,7 +28,8 @@ watchEffect(() => document.documentElement.classList.toggle('dialog-maximized', 
 watchEffect(() => { if (!open.value) { maximized.value = false; layout.value = 'stack'; grid.value = false } })
 const gridStyle = `
   [data-gallery-grid] :has(> figure), [data-gallery-layout='row'] :has(> figure) { display: grid !important; gap: 24px !important; max-width: none !important; }
-  [data-gallery-grid] figure, [data-gallery-layout='row'] figure { zoom: var(--gallery-zoom, 1); }
+  [data-gallery-layout] figure { zoom: var(--gallery-zoom, 1); }
+  [data-gallery-layout='stack']:not([data-gallery-grid]) :has(> figure) { max-width: 100%; }
   [data-gallery-layout='stack'][data-gallery-grid] :has(> figure) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
   [data-gallery-layout='stack'][data-gallery-grid] :has(> figure) > :not(figure) { grid-column: 1 / -1; }
   [data-gallery-layout='row'] :has(> figure) { grid-template-columns: none !important; grid-auto-flow: column !important; grid-auto-columns: max-content; overflow-x: auto; }
@@ -38,6 +39,12 @@ const gridStyle = `
   [data-gallery-layout='row'] :has(> figure) > :not(figure) { display: none !important; }
 `
 const frames = () => document.querySelectorAll('.full-preview, .comparison iframe')
+const paddingOf = element => {
+  const style = getComputedStyle(element)
+
+  return parseFloat(style.paddingLeft) + parseFloat(style.paddingRight)
+}
+const roomFor = box => box.parentElement.clientWidth - paddingOf(box.parentElement) - paddingOf(box)
 function applyGrid(frame) {
   const doc = frame.contentDocument
   if (!doc?.head) return
@@ -46,13 +53,12 @@ function applyGrid(frame) {
   root.setAttribute('data-gallery-layout', layout.value)
   root.removeAttribute('data-gallery-grid')
   root.style.setProperty('--gallery-zoom', '1')
-  if (layout.value === 'stack' && !grid.value) return
   const figures = [...doc.querySelectorAll('figure')]
   if (!figures.length) return
   const tallest = Math.max(...figures.map(figure => figure.offsetHeight))
   const widest = Math.max(...figures.map(figure => figure.offsetWidth))
   const rows = grid.value ? 2 : 1
-  const zoom = layout.value === 'row' ? (frame.clientHeight - 120 - 24 * (rows - 1)) / rows / tallest : (frame.clientWidth - 112) / 2 / widest
+  const zoom = layout.value === 'row' ? (frame.clientHeight - 120 - 24 * (rows - 1)) / rows / tallest : grid.value ? (frame.clientWidth - 112) / 2 / widest : roomFor(figures[0].parentElement) / widest
   root.toggleAttribute('data-gallery-grid', grid.value)
   root.style.setProperty('--gallery-zoom', String(Math.min(1, zoom)))
 }
