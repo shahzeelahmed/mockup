@@ -24,6 +24,10 @@ Each round is a folder in `mockups/`. Rounds are gitignored, only the gallery ap
 | `bun manage.js delete <round>` | Move it to `.trash` |
 | `bun build.js <round>` | Export a static `mockup.html` |
 
+## Variant captions
+
+Caption every variant with `VariantCaption` (`import VariantCaption from '../../VariantCaption.vue'`): `<VariantCaption :label="variant.label" :note="variant.note" />`. Title on its own line, the note below it in readable gray, extra controls in its default slot on the right. The gallery preview scales designs to fit but never captions.
+
 ## Performance
 
 - Wrap every variant in `LazyFrame` (`import LazyFrame from '../../LazyFrame.vue'`). It mounts a variant only near the viewport and unmounts it when far away, keeping its size.
