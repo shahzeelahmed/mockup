@@ -42,6 +42,7 @@ return {
   resolve: {
     alias: [
       { find: '@mockup', replacement: mockupDir },
+      { find: /^\.\/fonts\/Inter\/inter\.css$/, replacement: `${root}/fonts/inter.css` },
       ...aliases,
     ],
     dedupe: ['vue', 'frappe-ui', 'reka-ui', '@vueuse/core'],

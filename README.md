@@ -24,6 +24,12 @@ Each round is a folder in `mockups/`. Rounds are gitignored, only the gallery ap
 | `bun manage.js delete <round>` | Move it to `.trash` |
 | `bun build.js <round>` | Export a static `mockup.html` |
 
+## Performance
+
+- Wrap every variant in `LazyFrame` (`import LazyFrame from '../../LazyFrame.vue'`). It mounts a variant only near the viewport and unmounts it when far away, keeping its size.
+- Every `figure` gets `content-visibility: auto` from `global.css`, so off-screen variants are never laid out or painted.
+- Fonts come from `fonts/`: Inter subset to Latin and symbols, loaded as two shared files the browser caches once for every round. `config.js` swaps them in for frappe-ui's font CSS, which inlined each file six times into every page.
+
 ## Inspos
 
 Save a design reference to the gallery's Inspos tab:

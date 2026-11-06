@@ -63,3 +63,8 @@ html .dialog-content .bg-surface-elevation-1 {
 :hover::-webkit-scrollbar-thumb {
   background-color: var(--outline-gray-3);
 }
+
+figure {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1440px auto 900px;
+}

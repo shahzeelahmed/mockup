@@ -33,6 +33,7 @@ const gridStyle = `
   [data-gallery-layout='stack'][data-gallery-grid] :has(> figure) > :not(figure) { grid-column: 1 / -1; }
   [data-gallery-layout='row'] :has(> figure) { grid-template-columns: none !important; grid-auto-flow: column !important; grid-auto-columns: max-content; overflow-x: auto; }
   [data-gallery-layout='row'] figure { width: 1200px; }
+  [data-gallery-layout='row'] figure:has(.app-twin, [class~="w-[1440px]"], [data-lazy-placeholder]) { width: max-content; }
   [data-gallery-layout='row'][data-gallery-grid] :has(> figure) { grid-template-rows: repeat(2, max-content); }
   [data-gallery-layout='row'] :has(> figure) > :not(figure) { display: none !important; }
 `
