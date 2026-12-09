@@ -106,9 +106,6 @@ body { margin: 0; background: var(--surface-base); color: var(--ink-gray-9); }
   .round-item, .design-cover, .cover-open { transition: none; transform: none; }
 }
 .inspo-card { animation: card-enter 400ms cubic-bezier(.23, 1, .32, 1) both; }
-@supports (animation-timeline: view()) {
-  .project-grid > :nth-child(n + 10) { animation: card-enter linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; animation-delay: 0s; }
-}
 @media (prefers-reduced-motion: reduce) { .project-card, .inspo-card, .project-grid > * { animation: none !important; } }
 .resizing .full-preview, .resizing .comparison iframe { visibility: hidden; }
 .cover-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }

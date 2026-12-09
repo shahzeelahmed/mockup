@@ -48,7 +48,8 @@ const deleting = ref(null), deleteBusy = ref(false), deleteError = ref('')
 const projects = groupProjects(rounds)
 const byNewest = (a, b) => b.updatedAt - a.updatedAt
 const byName = (a, b) => a.title.localeCompare(b.title)
-const visibleProjects = computed(() => projects.filter(matchesProject).toSorted(sort.value === 'name' ? byName : byNewest))
+const titleMatch = project => Number(project.title.toLowerCase().includes(search.value.trim().toLowerCase()))
+const visibleProjects = computed(() => projects.filter(matchesProject).toSorted((a, b) => titleMatch(b) - titleMatch(a) || (sort.value === 'name' ? byName : byNewest)(a, b)))
 const roundCount = computed(() => visibleProjects.value.reduce((count, project) => count + project.history.length, 0))
 const visibleInspos = computed(() => inspos.filter(item => [item.title, item.notes, ...(item.tags || [])].join(' ').toLowerCase().includes(search.value.toLowerCase())))
 function matchesProject(project) {

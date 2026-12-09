@@ -41,7 +41,7 @@ export function groupProjects(rounds) {
 }
 function rank(id) { return order.includes(id) ? order.indexOf(id) : order.length }
 function makeProject(id, history) {
-  history.sort((a, b) => b.version - a.version)
+  history.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0) || b.version - a.version)
   const current = history.find(round => round.status === 'selected') || history[0]
   const updatedAt = Math.max(...history.map(round => round.createdAt || 0))
 

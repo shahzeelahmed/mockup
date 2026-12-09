@@ -34,7 +34,7 @@ const gridStyle = `
   [data-gallery-layout='stack'][data-gallery-grid] :has(> figure) > :not(figure) { grid-column: 1 / -1; }
   [data-gallery-layout='row'] :has(> figure) { grid-template-columns: none !important; grid-auto-flow: column !important; grid-auto-columns: max-content; overflow-x: auto; }
   [data-gallery-layout='row'] figure { width: 1200px; }
-  [data-gallery-layout='row'] figure:has(.app-twin, [class~="w-[1440px]"], [data-lazy-placeholder]) { width: max-content; }
+  [data-gallery-layout='row'] figure:has(.app-twin, .board, [class~="w-[1440px]"], [data-lazy-placeholder]) { width: max-content; }
   [data-gallery-layout='row'][data-gallery-grid] :has(> figure) { grid-template-rows: repeat(2, max-content); }
   [data-gallery-layout='row'] :has(> figure) > :not(figure) { display: none !important; }
 `
@@ -53,10 +53,17 @@ function applyGrid(frame) {
   root.setAttribute('data-gallery-layout', layout.value)
   root.removeAttribute('data-gallery-grid')
   root.style.setProperty('--gallery-zoom', '1')
+  const isPending = element => element.matches('[data-lazy-placeholder]') || !!element.querySelector('[data-lazy-placeholder]')
   const figures = [...doc.querySelectorAll('figure')]
-  if (!figures.length) return
-  const tallest = Math.max(...figures.map(figure => figure.offsetHeight))
-  const widest = Math.max(...figures.flatMap(figure => [...figure.children].filter(child => child.tagName !== 'FIGCAPTION').map(child => child.offsetWidth)))
+  const rendered = figures.filter(figure => !isPending(figure))
+  if (!rendered.length) {
+    frame.gridTries = (frame.gridTries ?? 0) + 1
+    if (frame.gridTries < 50) setTimeout(() => applyGrid(frame), 100)
+    return
+  }
+  frame.gridTries = 0
+  const tallest = Math.max(...rendered.map(figure => figure.offsetHeight))
+  const widest = Math.max(...rendered.flatMap(figure => [...figure.children].filter(child => child.tagName !== 'FIGCAPTION').map(child => child.offsetWidth)))
   const rows = grid.value ? 2 : 1
   const zoom = layout.value === 'row' ? (frame.clientHeight - 120 - 24 * (rows - 1)) / rows / tallest : grid.value ? (frame.clientWidth - 112) / 2 / widest : roomFor(figures[0].parentElement) / widest
   root.toggleAttribute('data-gallery-grid', grid.value)
