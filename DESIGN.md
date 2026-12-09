@@ -30,6 +30,108 @@ iterations (Oct 2026). Approved references:
 - Reviewed in dark mode first; mockups always get a Dark/Light toggle.
 - Flows are horizontal only for now.
 
+## System (frappe-ui 1.1.0)
+
+Checked against the installed frappe-ui, not memory. When this and taste disagree, taste wins.
+
+### Components
+
+- Pick the shipped component; raw HTML only for layout. Never a hand-rolled `<button>`.
+- Colour is `variant` (`solid | outline | subtle | ghost`) plus `theme`. Button: `gray | blue | green | red`. Badge adds `amber | violet`. There is no `orange` theme and no `intent` or `kind` prop.
+- Inputs take `v-model`, overlays `v-model:open`. Never `:value` plus `@change`.
+- Controls carry their own `label`, `description`, `error`, `required`. No placeholder as a label, no separate `<label>`.
+- Slots: `#prefix`, `#suffix`, `#trigger`, `#empty`, `#footer`, `#item-prefix`, `#item-suffix`.
+- Icons are lucide CSS classes: `<span class="lucide-rocket size-4" aria-hidden="true" />`; icon props take the string `"lucide-rocket"`.
+- One-shot questions use `dialog.confirm`, `dialog.danger`, `dialog.prompt`; feedback uses `toast.*`. Never hand-mount a Dialog to ask "are you sure?".
+- Don't use frappe-ui's list components yet (`frappe-ui/list`, `ListView`); use the project's own table component, or plain grid markup when there is none. Page headers are `PageHeader`, app frames `DesktopShell` with `Sidebar`, overflow `ScrollArea`, settings `SettingsDialog` with `SettingsRow`.
+- Theme follows `useColorScheme`; never write `data-theme` or `localStorage` by hand.
+
+### Type
+
+Two scales, same sizes: `text-*` (1.15) for single lines, `text-p-*` (1.5) for anything that wraps. Always the named weight class (`text-base-medium`), never size plus `font-*`; tracking is tuned, never override it.
+
+| Class | px | Job |
+| --- | --- | --- |
+| `2xs` | 11 | micro labels |
+| `xs` | 12 | meta, captions |
+| `sm` | 13 | secondary labels and paragraphs |
+| `base` | 14 | body, the default |
+| `md` | 15 | dense section labels |
+| `lg` | 16 | section subheads |
+| `xl` | 17 | card and panel titles |
+| `2xl` | 18 | page titles |
+| `3xl` | 20 | prominent titles, headline numbers |
+| `4xl` | 24 | the cap: nothing on a page is larger |
+
+Sentence case everywhere. Never `uppercase` or tracked-out caps for a heading; a quiet label is `text-sm text-ink-gray-5`.
+
+### Ink, surface, outline
+
+| Ink | Job |
+| --- | --- |
+| `gray-9` | strongest values, page default |
+| `gray-8` | titles, primary content |
+| `gray-7` | secondary values, table cells |
+| `gray-6` | descriptions, field labels |
+| `gray-5` | meta, timestamps, counts |
+| `gray-4` | icons, placeholders, decorative glyphs |
+
+`text-ink-red-5` negative, `text-ink-green-5` positive. Hover fills are `surface-gray-2` (gray-1 vanishes on elevated dark surfaces). Status dots `bg-surface-{red,amber,blue,green}-7`. Borders `outline-gray-1`/`2`; focus rings are global, never add your own. Never `bg-surface-sidebar` (transparent in dark); use `bg-surface-alpha-sidebar`.
+
+Radius: `rounded-1` tags, `rounded-4` inputs, buttons, rows (default), `rounded-5` cards, `rounded-6` popovers and floating panels, `rounded-7` the Dialog shell (what the stock Dialog ships). Elevation: dialog `elevation-2` + `shadow-xl`, dropdown `elevation-2` + `shadow-2xl`.
+
+### Layout
+
+- Sidebar `14rem`, page header `min-h-12`, gutters `px-3 sm:px-5` on header and body alike.
+- Reading pages `max-w-[940px]`, prose `max-w-[770px]`; list and data pages run full width.
+- Rows 40 to 60px; sections `space-y-6`, form fields `space-y-4`, inline actions `gap-2`; scroll areas end with `pb-10` or more.
+- A repeating trailing element (badge, time) gets a fixed-width column, never a ragged flex row.
+- A list and its detail are two routes, not one component with a toggle.
+- Every list has an empty state and every loading screen a skeleton shaped like the real layout, switchable as demo states.
+
+### Screen shapes
+
+Start from the shape the screen already is, then design inside it.
+
+| Shape | Composition |
+| --- | --- |
+| Data table | Page header with title, count and the one primary action; toolbar (search, filters, status tabs `ml-auto`); the project's table at 40 to 60px rows; sort on the time column |
+| Grouped list | Rows grouped under collapsible headers (dot, name, count) with a quiet `+` that creates straight into that group; two-line rows (title over id and meta) |
+| Board | Columns on `surface-gray-1`, cards on `surface-elevation-1`; a column header carries dot, name, count and `+`; columns fill the height |
+| Detail plus meta | Breadcrumb back to the list; content column (title, description, activity) beside a right panel `w-[20rem] shrink-0 border-l` of label and control rows; prev/next between items |
+| Settings | `SettingsDialog`: nav groups, then sections of `SettingsRow` |
+| Dashboard | One summary strip as cells split by `divide-x divide-outline-gray-2`, then the detail below; never a grid of many cards |
+| Compose | Focused page without the sidebar, prose column `max-w-[770px]` |
+
+- The sidebar earns its width: saved views with live counts (by status, owner or priority), never two lonely items or bare initials. Collapse it to icons only with real icons and tooltips.
+- Group headers, column headers and saved views show their count in `text-ink-gray-5`.
+- Every list and board has an empty state and a "no matches" state with a reset.
+
+### Icons and status
+
+- Icons `size-4` by default, `size-3.5` in inline meta, `size-2` for a status dot. Icons support a label; icon-only buttons only for universal actions (close, more, refresh) and always with a tooltip.
+- Status colour lives in one lookup for the whole screen, e.g. `({ open: 'blue', done: 'green', error: 'red' })[status] ?? 'gray'`. Not encoding state, sign, severity or unread? Then it is gray.
+- Prefer a status dot plus label in dense rows; save coloured badges for the one place status is the point.
+
+## Taste rules
+
+Learned from real feedback across many rounds. These are what make a mockup look finished.
+
+- Gray first, one accent at most. The primary button is `solid` + `gray`, one per screen; everything else `subtle` or `ghost`. Colour only for status and identity.
+- Hierarchy from size, weight and ink together, never one alone. A title and its description differ in at least two.
+- Fewer boxes. One filled summary block on top (`surface-gray-1`), faint bordered detail cards below (1px `outline-gray-1.5`). No card shadows, no dashed or dotted borders, no gradients, no glows, no coloured icon tiles.
+- Fill a page with real information at normal sizes. Never big type, stretched charts or decoration to cover space. Size a chart to its data: a few values get a thin stacked bar or inline bars in rows.
+- No description sentences in cards and dialogs: labels and numbers, one line each. Never truncate a note with an ellipsis; shorten it or let it wrap.
+- Clickable rows change only text colour on hover. Never dim siblings when one is hovered.
+- Never hide an action behind hover. Destructive buttons are gray at rest and red on hover; the confirmation carries the red.
+- Tables: search first on the left, then filters, then plain-text status tabs (no icons, no counts) with `ml-auto`. Number columns stay left-aligned; only actions sit right. Two-line cells use `gap-0.5`.
+- Never list numbers side by side that look additive when they are not; nest the part under its whole.
+- Blocked and empty states: gray-4 icon, gray-8 title, one gray-6 line, no card and no red.
+- Editing never shifts layout: swap equal-height content, keep hidden parts' space.
+- Ranges use the stock `Slider`; segmented values the stock `Progress`. Charts and controls sit outside info cards.
+- Third-party marks sit in square `rounded-4` gray tiles; app icons in badges and stacks are xs circles.
+- Interaction is the X factor, not decoration: hover-scrub a headline number, count-up on change, a dot tracking the hovered point.
+
 ## Workflow block (P3, approved)
 
 - Card: `--surface-gray-1`, 1px `--outline-gray-2` border, 10px radius, width 252px.
