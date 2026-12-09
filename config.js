@@ -23,6 +23,7 @@ const extraAliases = async () => {
 }
 const aliases = await extraAliases()
 process.env.MOCKUP_DIR = mockupDir
+process.env.MOCKUP_ALIAS_CONTENT = aliases.map(({ replacement }) => (/\$\d/.test(replacement) ? replacement.replace(/\$\d.*$/, '**/*.{vue,js,ts}') : replacement)).join('\n')
 
 return {
   root,
@@ -37,7 +38,7 @@ return {
       lucideIcons: true,
       codeLanguages: false,
     }),
-    vue(),
+    vue({ template: { compilerOptions: { comments: false } } }),
   ],
   resolve: {
     alias: [
