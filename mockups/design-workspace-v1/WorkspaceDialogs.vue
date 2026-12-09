@@ -33,7 +33,7 @@ const gridStyle = `
   [data-gallery-layout='stack'][data-gallery-grid] :has(> figure) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
   [data-gallery-layout='stack'][data-gallery-grid] :has(> figure) > :not(figure) { grid-column: 1 / -1; }
   [data-gallery-layout='row'] :has(> figure) { grid-template-columns: none !important; grid-auto-flow: column !important; grid-auto-columns: max-content; overflow-x: auto; }
-  [data-gallery-layout='row'] figure { width: 1200px; }
+  [data-gallery-layout='row'] figure { width: 1200px; align-self: start; }
   [data-gallery-layout='row'] figure:has(.app-twin, .board, [class~="w-[1440px]"], [data-lazy-placeholder]) { width: max-content; }
   [data-gallery-layout='row'][data-gallery-grid] :has(> figure) { grid-template-rows: repeat(2, max-content); }
   [data-gallery-layout='row'] :has(> figure) > :not(figure) { display: none !important; }
@@ -43,6 +43,24 @@ const paddingOf = element => {
   const style = getComputedStyle(element)
 
   return parseFloat(style.paddingLeft) + parseFloat(style.paddingRight)
+}
+const fitBoards = (doc, wide) => {
+  const boards = [...doc.querySelectorAll('.board')]
+
+  boards.forEach(board => board.style.removeProperty('width'))
+
+  if (!wide || !boards.length) return
+
+  const tallness = () => Math.max(...boards.map(board => board.offsetHeight / board.offsetWidth))
+
+  for (let width = 1840; width <= 9040 && tallness() > 0.6; width += 600) boards.forEach(board => board.style.setProperty('width', `${width}px`))
+
+  boards.forEach(board => {
+    const left = board.getBoundingClientRect().left
+    const right = Math.max(...[...board.children].map(child => child.getBoundingClientRect().right))
+
+    board.style.setProperty('width', `${Math.ceil(right - left + parseFloat(getComputedStyle(board).paddingRight))}px`)
+  })
 }
 const roomFor = box => box.parentElement.clientWidth - paddingOf(box.parentElement) - paddingOf(box)
 function applyGrid(frame) {
@@ -62,7 +80,9 @@ function applyGrid(frame) {
     return
   }
   frame.gridTries = 0
-  const tallest = Math.max(...rendered.map(figure => figure.offsetHeight))
+  fitBoards(doc, layout.value === 'row')
+  const contentHeight = figure => Math.max(...[...figure.children].map(child => child.getBoundingClientRect().bottom)) - figure.getBoundingClientRect().top
+  const tallest = Math.max(...rendered.map(contentHeight))
   const widest = Math.max(...rendered.flatMap(figure => [...figure.children].filter(child => child.tagName !== 'FIGCAPTION').map(child => child.offsetWidth)))
   const rows = grid.value ? 2 : 1
   const zoom = layout.value === 'row' ? (frame.clientHeight - 120 - 24 * (rows - 1)) / rows / tallest : grid.value ? (frame.clientWidth - 112) / 2 / widest : roomFor(figures[0].parentElement) / widest
