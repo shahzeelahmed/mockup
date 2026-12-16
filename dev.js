@@ -34,6 +34,8 @@ config.optimizeDeps = { entries: ['index.html'] }
 config.plugins.push({ name: 'workspace-gallery', configureServer(server) {
   server.middlewares.use(async (request, response, next) => {
     const pathname = new URL(request.url, 'http://localhost').pathname
+    const isPage = request.headers.accept?.includes('text/html')
+    if (isPage && /^\/(audits|inspos)(\/[a-z0-9-]+)?\/?$/.test(pathname)) request.url = '/'
     if (pathname === '/mockups') {
       response.statusCode = 301
       response.setHeader('Location', '/mockups/')

@@ -1,0 +1,366 @@
+{
+  "title": "Billing overview",
+  "app": "Central",
+  "target": "/dashboard/billing",
+  "source": "dashboard/src/pages/billing/BillingOverviewPage.vue",
+  "date": "16 Dec 2026",
+  "method": "Measured live on staging.localhost as the Acme team owner at 1440px dark, 1440px light and 390px dark. Contrast is computed from the computed colour of every text node on its painted surface. The page and its five cards were also read in full: EstimatedCard, CycleFacts, PayingForCard, SpendCard and LimitsCard.",
+  "notChecked": "the banners' and side panels' source, the composables, the tests, 390px light, and a team with running servers, so the Subscriptions table and its phone layout were not seen.",
+  "summary": [
+    {
+      "value": "÷3",
+      "label": "Monthly average over 12M"
+    },
+    {
+      "value": "4.18:1",
+      "label": "Label contrast, both themes"
+    },
+    {
+      "value": "0 of 18",
+      "label": "Targets at 44px on a phone"
+    },
+    {
+      "value": "8",
+      "label": "Boxes of equal weight"
+    }
+  ],
+  "checks": [
+    {
+      "name": "Spacing",
+      "verdict": "pass",
+      "measure": "Every gap between banners and cards is 16px at 1440px.",
+      "findings": []
+    },
+    {
+      "name": "Typography",
+      "verdict": "mixed",
+      "measure": "Headline 24px, the cap. Card titles split between 13px/500 and 14px/600. Limits labels wrap.",
+      "findings": [
+        19
+      ]
+    },
+    {
+      "name": "Contrast",
+      "verdict": "fail",
+      "measure": "Gray-5 labels at 4.18:1 in both themes, 37 to 38 nodes. Tabs 3.4:1.",
+      "findings": [
+        7,
+        5
+      ]
+    },
+    {
+      "name": "Alignment",
+      "verdict": "mixed",
+      "measure": "Money is tabular. The facts column ends in a different control on most rows. Banner text starts at x 391 and 362, card text at 345.",
+      "findings": []
+    },
+    {
+      "name": "Fit",
+      "verdict": "mixed",
+      "measure": "No sideways scroll at 390px. Targets 18 to 32px. Two cards stretched.",
+      "findings": [
+        8,
+        14,
+        15
+      ]
+    },
+    {
+      "name": "Repetition",
+      "verdict": "fail",
+      "measure": "8 boxes of equal weight. The limit twice, the tax note three times.",
+      "findings": [
+        12,
+        13
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "priority": 1,
+      "title": "The monthly average divides by 3 when 12 months are selected",
+      "check": "Content",
+      "measure": "12M is selected. ₹12,397.87 is ₹37,193.60 ÷ 3, the months with an invoice, not ÷ 12.",
+      "fix": "Divide by the selected range, or label it \"Average of billed months\"."
+    },
+    {
+      "priority": 1,
+      "title": "Invoiced includes tax and nothing beside it does",
+      "check": "Content",
+      "measure": "Invoiced ₹37,193.60 = Breakdown ₹31,520.00 + Tax ₹5,673.60. The bars, breakdown and Subscriptions header are before tax.",
+      "fix": "Show every amount before tax with tax nested under Invoiced, or label it \"incl. tax\"."
+    },
+    {
+      "priority": 1,
+      "title": "\"Suspends on 30 Sep 2026\" is 11 weeks in the past",
+      "check": "Content",
+      "measure": "Shown in red as a deadline on 16 Dec. The banner says payment has been processing since 9 Sep.",
+      "fix": "Hide a past date, or say what happened (\"Suspension paused while the payment processes\")."
+    },
+    {
+      "priority": 1,
+      "title": "A failed load shows \"₹0.00, nothing billed yet this cycle\"",
+      "check": "Code · live",
+      "measure": "Seen with the team call failing: ₹0.00, Wallet ₹0.00 and Payment method \"None\" all read as real. The limit row stayed on \"Loading…\".",
+      "fix": "An error row with Retry, as Spend already does."
+    },
+    {
+      "priority": 1,
+      "title": "\"Stop all servers\" is red on the overview, even with no servers",
+      "check": "Content",
+      "measure": "Next to \"No servers are running.\" Disabled, it measures 1.98:1 dark and 1.84:1 light.",
+      "fix": "Move it to Servers, gray at rest, confirmed with dialog.danger. Hide it when nothing runs."
+    },
+    {
+      "priority": 1,
+      "title": "Key facts live only in tooltips",
+      "check": "Code",
+      "measure": "The payment blocker reason, dunning hints, wallet coverage and expiring credit are Tooltip text. The budget alert state is a bell tint.",
+      "fix": "A gray-6 line under the row it explains."
+    },
+    {
+      "priority": 2,
+      "title": "Every label sits at 4.18:1, in both themes",
+      "check": "Contrast",
+      "measure": "37 nodes in light, 38 in dark, all gray-5: Due now, Wallet, Payment method, Invoiced, Tax, Resources and the notes. 3M and 6M tabs are 3.4:1.",
+      "fix": "Labels on gray-6, values on gray-7 or darker."
+    },
+    {
+      "priority": 2,
+      "title": "No touch target reaches 44px",
+      "check": "Fit",
+      "measure": "All 18 page controls are 18 to 32px at 390px. \"Elite tier\" and \"View invoices\" are 18px links.",
+      "fix": ""
+    },
+    {
+      "priority": 2,
+      "title": "One page, several money and date formats",
+      "check": "Content",
+      "measure": "₹1,000,000.00 and ₹1,000,000. ₹0.00 and ₹0. \"Sep 9, 2026\", \"30 Sep 2026\" and \"1 – 31 Dec\".",
+      "fix": "One money() call with the same options, one date format."
+    },
+    {
+      "priority": 2,
+      "title": "No primary action for the urgent task",
+      "check": "Content",
+      "measure": "₹12,413.60 is overdue. The only solid button is \"View invoice\". There is no Pay now.",
+      "fix": "One solid gray button that pays the overdue amount."
+    },
+    {
+      "priority": 2,
+      "title": "Two warning banners, two styles",
+      "check": "Content",
+      "measure": "A red Alert and a gray card with an amber icon: 196px of banner before the first number.",
+      "fix": "One stock Alert style, coloured by severity, most urgent first."
+    },
+    {
+      "priority": 2,
+      "title": "Eight boxes of equal weight",
+      "check": "Repetition",
+      "measure": "Two banners and six bordered cards at 12px radius, the popover radius.",
+      "fix": "Merge the cycle card and the facts into one summary strip. Cards at rounded-5."
+    },
+    {
+      "priority": 2,
+      "title": "The same limit and tax note, again and again",
+      "check": "Repetition",
+      "measure": "The spending limit appears in the cycle card and in Limits, each with a bar. \"Taxes are added on top\" appears three times.",
+      "fix": ""
+    },
+    {
+      "priority": 2,
+      "title": "Cards stretched to match a neighbour",
+      "check": "Fit",
+      "measure": "The cycle card is 230px tall to match the facts, with about 70px empty. Limits has an empty band above its note.",
+      "fix": ""
+    },
+    {
+      "priority": 2,
+      "title": "Limits is squeezed into one third",
+      "check": "Fit",
+      "measure": "\"Running a month, before tax\" and \"₹0 of ₹1,000,000 limit\" wrap to two lines at 1440px.",
+      "fix": "Its own row, or a cell in the summary strip."
+    },
+    {
+      "priority": 2,
+      "title": "Breakdown says 0% for ₹20 and draws one-colour bars",
+      "check": "Content",
+      "measure": "Transfer ₹20.00 shows 0%. Both stacked bars are one segment at 100%. \"Bengaluru, India (A…\" truncates with room to spare.",
+      "fix": "\"<1%\", no stacked bar for one slice, let the region wrap."
+    },
+    {
+      "priority": 2,
+      "title": "Icon-only buttons for non-universal actions",
+      "check": "Content",
+      "measure": "Budget alerts, Wallet history, Change payment date and Export CSV are bare icons.",
+      "fix": "Label them, or make the row the link."
+    },
+    {
+      "priority": 2,
+      "title": "Hand-rolled bars, buttons and badge",
+      "check": "Code",
+      "measure": "Div progress bars with no progressbar role, a striped gradient over the limit, raw underlined buttons, a hand-drawn tier pill.",
+      "fix": "Stock Progress, ghost Button, Badge."
+    },
+    {
+      "priority": 2,
+      "title": "Titles and strings drift",
+      "check": "Typography · Code",
+      "measure": "The cycle title is 13px/500 gray-6, other card titles 14px/600. PayingForCard has no __(), CycleFacts builds two strings by hand.",
+      "fix": ""
+    },
+    {
+      "priority": 3,
+      "title": "EstimatedCard fetches and owns a dialog",
+      "check": "Code",
+      "measure": "Two useCalls, draft state and a hand-built Dialog in 365 lines.",
+      "fix": "A useBudgetAlert composable and a BudgetAlertDialog."
+    },
+    {
+      "priority": 3,
+      "title": "Broken sentence when no tier exists",
+      "check": "Live",
+      "measure": "\"Add a payment method to start on the tier.\" The tier name is empty when levels is empty.",
+      "fix": ""
+    },
+    {
+      "priority": 3,
+      "title": "function declarations",
+      "check": "Code",
+      "measure": "openTopupLink, openDialog and submitAlert.",
+      "fix": ""
+    },
+    {
+      "priority": 3,
+      "title": "Arbitrary Tailwind and sm:",
+      "check": "Code",
+      "measure": "[container-type:inline-size], grid-cols-[min(64rem,100%)], flex-[1_1_18rem], ring-[3px]. Spend stats use sm:, the app uses md:.",
+      "fix": ""
+    },
+    {
+      "priority": 3,
+      "title": "Generic skeletons",
+      "check": "Code",
+      "measure": "Every loading state is LoadingText lines, not the shape of the card.",
+      "fix": ""
+    },
+    {
+      "priority": 3,
+      "title": "Small naming misses",
+      "check": "Code",
+      "measure": "fc, d and e, and an inline defineProps instead of interface Props.",
+      "fix": ""
+    }
+  ],
+  "screens": [
+    {
+      "image": "screen-1.png",
+      "caption": "Dark, 1440px, top",
+      "markers": [
+        {
+          "finding": 10,
+          "x": 84.4,
+          "y": 12.8
+        },
+        {
+          "finding": 11,
+          "x": 90.3,
+          "y": 24.9
+        },
+        {
+          "finding": 4,
+          "x": 44.9,
+          "y": 40.3
+        },
+        {
+          "finding": 17,
+          "x": 66,
+          "y": 35.6
+        },
+        {
+          "finding": 7,
+          "x": 70.3,
+          "y": 35.6
+        },
+        {
+          "finding": 3,
+          "x": 95.5,
+          "y": 39.7
+        },
+        {
+          "finding": 13,
+          "x": 56.3,
+          "y": 49.4
+        },
+        {
+          "finding": 14,
+          "x": 45.8,
+          "y": 54.4
+        },
+        {
+          "finding": 5,
+          "x": 95.5,
+          "y": 80.8
+        }
+      ]
+    },
+    {
+      "image": "screen-2.png",
+      "caption": "Dark, 1440px, bottom",
+      "markers": [
+        {
+          "finding": 2,
+          "x": 31.3,
+          "y": 39.9
+        },
+        {
+          "finding": 1,
+          "x": 42.6,
+          "y": 39.9
+        },
+        {
+          "finding": 16,
+          "x": 85.1,
+          "y": 42.7
+        },
+        {
+          "finding": 15,
+          "x": 81.6,
+          "y": 70
+        },
+        {
+          "finding": 13,
+          "x": 47.9,
+          "y": 86.2
+        }
+      ]
+    },
+    {
+      "image": "screen-3.png",
+      "caption": "Light, 1440px: labels and the disabled button lose contrast",
+      "markers": [
+        {
+          "finding": 7,
+          "x": 70.3,
+          "y": 35.6
+        },
+        {
+          "finding": 5,
+          "x": 95.5,
+          "y": 80.8
+        }
+      ]
+    },
+    {
+      "image": "screen-4.png",
+      "caption": "390px, top",
+      "markers": [
+        {
+          "finding": 8,
+          "x": 71,
+          "y": 80.1
+        }
+      ]
+    }
+  ],
+  "createdAt": "2026-12-16T15:34:03.447Z"
+}

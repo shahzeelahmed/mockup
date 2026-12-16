@@ -1,5 +1,6 @@
 import { $ } from 'bun'
 
+import { readAudits } from './audits.js'
 import { readInspos } from './inspos.js'
 
 export const statuses = ['exploring', 'selected', 'superseded', 'implemented']
@@ -68,16 +69,27 @@ export const initializeMetadata = async (root) => {
 
 const embed = (data) => JSON.stringify(data).replaceAll('<', '\\u003c')
 
+const writeSnapshot = async (root, data) => {
+  const gallery = `${root}/mockups/design-workspace-v1`
+
+  if (await Bun.file(`${gallery}/Mockup.vue`).exists()) await writeJson(`${gallery}/snapshot.json`, data)
+}
+
 export const writeGallery = async (root) => {
+  const data = { rounds: await readRounds(root), inspos: await readInspos(root), audits: await readAudits(root) }
   const template = Bun.file(`${root}/gallery.html`)
+
+  await writeSnapshot(root, data)
 
   if (!(await template.exists())) return false
 
-  const rounds = embed(await readRounds(root))
-  const inspos = embed(await readInspos(root))
+  const rounds = embed(data.rounds)
+  const inspos = embed(data.inspos)
+  const audits = embed(data.audits)
   const html = (await template.text())
     .replace('/* WORKSPACE_DATA */ []', () => rounds)
     .replace('/* INSPOS_DATA */ []', () => inspos)
+    .replace('/* AUDITS_DATA */ []', () => audits)
 
   await Bun.write(`${root}/mockups/index.html`, html)
 

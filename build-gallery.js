@@ -1,3 +1,4 @@
+import { readAudits } from './audits.js'
 import { readInspos } from './inspos.js'
 import { readRounds, writeGallery } from './workspace.js'
 
@@ -10,7 +11,7 @@ if (!(await Bun.file(`${round}/Mockup.vue`).exists())) {
 
 await Bun.write(
   `${round}/snapshot.json`,
-  JSON.stringify({ rounds: await readRounds(root), inspos: await readInspos(root) }, null, 2),
+  JSON.stringify({ rounds: await readRounds(root), inspos: await readInspos(root), audits: await readAudits(root) }, null, 2),
 )
 
 const build = Bun.spawn(['bun', 'build.js', 'design-workspace-v1'], {
@@ -22,7 +23,7 @@ const build = Bun.spawn(['bun', 'build.js', 'design-workspace-v1'], {
 if (await build.exited) throw new Error('Gallery build failed')
 
 const data =
-  '<script>window.__DESIGN_ROUNDS__ = /* WORKSPACE_DATA */ []; window.__DESIGN_INSPOS__ = /* INSPOS_DATA */ [];</script>'
+  '<script>window.__DESIGN_ROUNDS__ = /* WORKSPACE_DATA */ []; window.__DESIGN_INSPOS__ = /* INSPOS_DATA */ []; window.__DESIGN_AUDITS__ = /* AUDITS_DATA */ [];</script>'
 const html = await Bun.file(`${round}/mockup.html`).text()
 
 await Bun.write(
