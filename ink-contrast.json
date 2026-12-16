@@ -1,0 +1,1322 @@
+{
+  "text-ink-base": {
+    "light": {
+      "surface-base": 1,
+      "surface-gray-1": 1.06,
+      "surface-gray-2": 1.11
+    },
+    "dark": {
+      "surface-base": 1,
+      "surface-gray-1": 1.09,
+      "surface-gray-2": 1.23
+    }
+  },
+  "text-ink-gray-1": {
+    "light": {
+      "surface-base": 1.17,
+      "surface-gray-1": 1.1,
+      "surface-gray-2": 1.06
+    },
+    "dark": {
+      "surface-base": 1.15,
+      "surface-gray-1": 1.06,
+      "surface-gray-2": 1.07
+    }
+  },
+  "text-ink-gray-2": {
+    "light": {
+      "surface-base": 1.3,
+      "surface-gray-1": 1.22,
+      "surface-gray-2": 1.17
+    },
+    "dark": {
+      "surface-base": 1.53,
+      "surface-gray-1": 1.41,
+      "surface-gray-2": 1.24
+    }
+  },
+  "text-ink-gray-3": {
+    "light": {
+      "surface-base": 1.69,
+      "surface-gray-1": 1.59,
+      "surface-gray-2": 1.52
+    },
+    "dark": {
+      "surface-base": 1.78,
+      "surface-gray-1": 1.64,
+      "surface-gray-2": 1.45
+    }
+  },
+  "text-ink-gray-4": {
+    "light": {
+      "surface-base": 2.85,
+      "surface-gray-1": 2.68,
+      "surface-gray-2": 2.57
+    },
+    "dark": {
+      "surface-base": 4.18,
+      "surface-gray-1": 3.84,
+      "surface-gray-2": 3.39
+    }
+  },
+  "text-ink-gray-5": {
+    "light": {
+      "surface-base": 4.17,
+      "surface-gray-1": 3.93,
+      "surface-gray-2": 3.76
+    },
+    "dark": {
+      "surface-base": 4.18,
+      "surface-gray-1": 3.84,
+      "surface-gray-2": 3.39
+    }
+  },
+  "text-ink-gray-6": {
+    "light": {
+      "surface-base": 7.81,
+      "surface-gray-1": 7.36,
+      "surface-gray-2": 7.04
+    },
+    "dark": {
+      "surface-base": 6.29,
+      "surface-gray-1": 5.79,
+      "surface-gray-2": 5.11
+    }
+  },
+  "text-ink-gray-7": {
+    "light": {
+      "surface-base": 11.73,
+      "surface-gray-1": 11.04,
+      "surface-gray-2": 10.57
+    },
+    "dark": {
+      "surface-base": 8.17,
+      "surface-gray-1": 7.51,
+      "surface-gray-2": 6.63
+    }
+  },
+  "text-ink-gray-8": {
+    "light": {
+      "surface-base": 17.93,
+      "surface-gray-1": 16.88,
+      "surface-gray-2": 16.16
+    },
+    "dark": {
+      "surface-base": 12.7,
+      "surface-gray-1": 11.68,
+      "surface-gray-2": 10.31
+    }
+  },
+  "text-ink-gray-9": {
+    "light": {
+      "surface-base": 19.17,
+      "surface-gray-1": 18.05,
+      "surface-gray-2": 17.27
+    },
+    "dark": {
+      "surface-base": 16.88,
+      "surface-gray-1": 15.52,
+      "surface-gray-2": 13.7
+    }
+  },
+  "text-ink-red-1": {
+    "light": {
+      "surface-base": 1.18,
+      "surface-gray-1": 1.11,
+      "surface-gray-2": 1.06
+    },
+    "dark": {
+      "surface-base": 1.8,
+      "surface-gray-1": 1.65,
+      "surface-gray-2": 1.46
+    }
+  },
+  "text-ink-red-2": {
+    "light": {
+      "surface-base": 1.31,
+      "surface-gray-1": 1.23,
+      "surface-gray-2": 1.18
+    },
+    "dark": {
+      "surface-base": 2,
+      "surface-gray-1": 1.84,
+      "surface-gray-2": 1.63
+    }
+  },
+  "text-ink-red-3": {
+    "light": {
+      "surface-base": 1.54,
+      "surface-gray-1": 1.45,
+      "surface-gray-2": 1.38
+    },
+    "dark": {
+      "surface-base": 2.2,
+      "surface-gray-1": 2.03,
+      "surface-gray-2": 1.79
+    }
+  },
+  "text-ink-red-4": {
+    "light": {
+      "surface-base": 2.17,
+      "surface-gray-1": 2.04,
+      "surface-gray-2": 1.95
+    },
+    "dark": {
+      "surface-base": 2.83,
+      "surface-gray-1": 2.6,
+      "surface-gray-2": 2.29
+    }
+  },
+  "text-ink-red-5": {
+    "light": {
+      "surface-base": 4.46,
+      "surface-gray-1": 4.2,
+      "surface-gray-2": 4.02
+    },
+    "dark": {
+      "surface-base": 3.34,
+      "surface-gray-1": 3.07,
+      "surface-gray-2": 2.71
+    }
+  },
+  "text-ink-red-6": {
+    "light": {
+      "surface-base": 5.22,
+      "surface-gray-1": 4.92,
+      "surface-gray-2": 4.71
+    },
+    "dark": {
+      "surface-base": 4.84,
+      "surface-gray-1": 4.45,
+      "surface-gray-2": 3.93
+    }
+  },
+  "text-ink-red-7": {
+    "light": {
+      "surface-base": 6.7,
+      "surface-gray-1": 6.31,
+      "surface-gray-2": 6.04
+    },
+    "dark": {
+      "surface-base": 6.88,
+      "surface-gray-1": 6.32,
+      "surface-gray-2": 5.58
+    }
+  },
+  "text-ink-red-8": {
+    "light": {
+      "surface-base": 8.48,
+      "surface-gray-1": 7.99,
+      "surface-gray-2": 7.65
+    },
+    "dark": {
+      "surface-base": 11.65,
+      "surface-gray-1": 10.71,
+      "surface-gray-2": 9.46
+    }
+  },
+  "text-ink-red-9": {
+    "light": {
+      "surface-base": 12.05,
+      "surface-gray-1": 11.34,
+      "surface-gray-2": 10.86
+    },
+    "dark": {
+      "surface-base": 14.3,
+      "surface-gray-1": 13.15,
+      "surface-gray-2": 11.61
+    }
+  },
+  "text-ink-blue-1": {
+    "light": {
+      "surface-base": 1.12,
+      "surface-gray-1": 1.05,
+      "surface-gray-2": 1.01
+    },
+    "dark": {
+      "surface-base": 1.44,
+      "surface-gray-1": 1.32,
+      "surface-gray-2": 1.17
+    }
+  },
+  "text-ink-blue-2": {
+    "light": {
+      "surface-base": 1.24,
+      "surface-gray-1": 1.17,
+      "surface-gray-2": 1.12
+    },
+    "dark": {
+      "surface-base": 1.91,
+      "surface-gray-1": 1.76,
+      "surface-gray-2": 1.55
+    }
+  },
+  "text-ink-blue-3": {
+    "light": {
+      "surface-base": 1.43,
+      "surface-gray-1": 1.34,
+      "surface-gray-2": 1.29
+    },
+    "dark": {
+      "surface-base": 2.53,
+      "surface-gray-1": 2.33,
+      "surface-gray-2": 2.05
+    }
+  },
+  "text-ink-blue-4": {
+    "light": {
+      "surface-base": 2.36,
+      "surface-gray-1": 2.23,
+      "surface-gray-2": 2.13
+    },
+    "dark": {
+      "surface-base": 3.48,
+      "surface-gray-1": 3.2,
+      "surface-gray-2": 2.82
+    }
+  },
+  "text-ink-blue-5": {
+    "light": {
+      "surface-base": 3.37,
+      "surface-gray-1": 3.17,
+      "surface-gray-2": 3.03
+    },
+    "dark": {
+      "surface-base": 4.3,
+      "surface-gray-1": 3.95,
+      "surface-gray-2": 3.49
+    }
+  },
+  "text-ink-blue-6": {
+    "light": {
+      "surface-base": 4.19,
+      "surface-gray-1": 3.95,
+      "surface-gray-2": 3.78
+    },
+    "dark": {
+      "surface-base": 6.05,
+      "surface-gray-1": 5.56,
+      "surface-gray-2": 4.91
+    }
+  },
+  "text-ink-blue-7": {
+    "light": {
+      "surface-base": 4.68,
+      "surface-gray-1": 4.4,
+      "surface-gray-2": 4.21
+    },
+    "dark": {
+      "surface-base": 8.97,
+      "surface-gray-1": 8.24,
+      "surface-gray-2": 7.28
+    }
+  },
+  "text-ink-blue-8": {
+    "light": {
+      "surface-base": 6.7,
+      "surface-gray-1": 6.31,
+      "surface-gray-2": 6.04
+    },
+    "dark": {
+      "surface-base": 11.37,
+      "surface-gray-1": 10.45,
+      "surface-gray-2": 9.22
+    }
+  },
+  "text-ink-blue-9": {
+    "light": {
+      "surface-base": 9.38,
+      "surface-gray-1": 8.83,
+      "surface-gray-2": 8.45
+    },
+    "dark": {
+      "surface-base": 13.2,
+      "surface-gray-1": 12.14,
+      "surface-gray-2": 10.71
+    }
+  },
+  "text-ink-green-1": {
+    "light": {
+      "surface-base": 1.1,
+      "surface-gray-1": 1.03,
+      "surface-gray-2": 1.01
+    },
+    "dark": {
+      "surface-base": 1.56,
+      "surface-gray-1": 1.43,
+      "surface-gray-2": 1.26
+    }
+  },
+  "text-ink-green-2": {
+    "light": {
+      "surface-base": 1.28,
+      "surface-gray-1": 1.21,
+      "surface-gray-2": 1.16
+    },
+    "dark": {
+      "surface-base": 2.12,
+      "surface-gray-1": 1.95,
+      "surface-gray-2": 1.72
+    }
+  },
+  "text-ink-green-3": {
+    "light": {
+      "surface-base": 1.43,
+      "surface-gray-1": 1.34,
+      "surface-gray-2": 1.29
+    },
+    "dark": {
+      "surface-base": 2.98,
+      "surface-gray-1": 2.74,
+      "surface-gray-2": 2.42
+    }
+  },
+  "text-ink-green-4": {
+    "light": {
+      "surface-base": 1.69,
+      "surface-gray-1": 1.59,
+      "surface-gray-2": 1.52
+    },
+    "dark": {
+      "surface-base": 3.24,
+      "surface-gray-1": 2.98,
+      "surface-gray-2": 2.63
+    }
+  },
+  "text-ink-green-5": {
+    "light": {
+      "surface-base": 2.83,
+      "surface-gray-1": 2.67,
+      "surface-gray-2": 2.55
+    },
+    "dark": {
+      "surface-base": 3.7,
+      "surface-gray-1": 3.4,
+      "surface-gray-2": 3
+    }
+  },
+  "text-ink-green-6": {
+    "light": {
+      "surface-base": 4.21,
+      "surface-gray-1": 3.97,
+      "surface-gray-2": 3.8
+    },
+    "dark": {
+      "surface-base": 4.94,
+      "surface-gray-1": 4.54,
+      "surface-gray-2": 4.01
+    }
+  },
+  "text-ink-green-7": {
+    "light": {
+      "surface-base": 4.97,
+      "surface-gray-1": 4.68,
+      "surface-gray-2": 4.48
+    },
+    "dark": {
+      "surface-base": 8.86,
+      "surface-gray-1": 8.15,
+      "surface-gray-2": 7.19
+    }
+  },
+  "text-ink-green-8": {
+    "light": {
+      "surface-base": 7.89,
+      "surface-gray-1": 7.43,
+      "surface-gray-2": 7.11
+    },
+    "dark": {
+      "surface-base": 12.36,
+      "surface-gray-1": 11.37,
+      "surface-gray-2": 10.03
+    }
+  },
+  "text-ink-green-9": {
+    "light": {
+      "surface-base": 12.36,
+      "surface-gray-1": 11.64,
+      "surface-gray-2": 11.14
+    },
+    "dark": {
+      "surface-base": 14.8,
+      "surface-gray-1": 13.6,
+      "surface-gray-2": 12.01
+    }
+  },
+  "text-ink-amber-1": {
+    "light": {
+      "surface-base": 1.1,
+      "surface-gray-1": 1.03,
+      "surface-gray-2": 1.01
+    },
+    "dark": {
+      "surface-base": 1.55,
+      "surface-gray-1": 1.42,
+      "surface-gray-2": 1.26
+    }
+  },
+  "text-ink-amber-2": {
+    "light": {
+      "surface-base": 1.2,
+      "surface-gray-1": 1.13,
+      "surface-gray-2": 1.08
+    },
+    "dark": {
+      "surface-base": 2.02,
+      "surface-gray-1": 1.86,
+      "surface-gray-2": 1.64
+    }
+  },
+  "text-ink-amber-3": {
+    "light": {
+      "surface-base": 1.28,
+      "surface-gray-1": 1.2,
+      "surface-gray-2": 1.15
+    },
+    "dark": {
+      "surface-base": 3.06,
+      "surface-gray-1": 2.81,
+      "surface-gray-2": 2.48
+    }
+  },
+  "text-ink-amber-4": {
+    "light": {
+      "surface-base": 1.51,
+      "surface-gray-1": 1.42,
+      "surface-gray-2": 1.36
+    },
+    "dark": {
+      "surface-base": 3.78,
+      "surface-gray-1": 3.48,
+      "surface-gray-2": 3.07
+    }
+  },
+  "text-ink-amber-5": {
+    "light": {
+      "surface-base": 2.52,
+      "surface-gray-1": 2.38,
+      "surface-gray-2": 2.28
+    },
+    "dark": {
+      "surface-base": 4.33,
+      "surface-gray-1": 3.98,
+      "surface-gray-2": 3.51
+    }
+  },
+  "text-ink-amber-6": {
+    "light": {
+      "surface-base": 3.23,
+      "surface-gray-1": 3.04,
+      "surface-gray-2": 2.91
+    },
+    "dark": {
+      "surface-base": 5.09,
+      "surface-gray-1": 4.68,
+      "surface-gray-2": 4.13
+    }
+  },
+  "text-ink-amber-7": {
+    "light": {
+      "surface-base": 3.9,
+      "surface-gray-1": 3.67,
+      "surface-gray-2": 3.51
+    },
+    "dark": {
+      "surface-base": 8.23,
+      "surface-gray-1": 7.57,
+      "surface-gray-2": 6.68
+    }
+  },
+  "text-ink-amber-8": {
+    "light": {
+      "surface-base": 7.14,
+      "surface-gray-1": 6.72,
+      "surface-gray-2": 6.43
+    },
+    "dark": {
+      "surface-base": 10.87,
+      "surface-gray-1": 9.99,
+      "surface-gray-2": 8.82
+    }
+  },
+  "text-ink-amber-9": {
+    "light": {
+      "surface-base": 8.95,
+      "surface-gray-1": 8.43,
+      "surface-gray-2": 8.07
+    },
+    "dark": {
+      "surface-base": 14.45,
+      "surface-gray-1": 13.29,
+      "surface-gray-2": 11.73
+    }
+  },
+  "text-ink-violet-1": {
+    "light": {
+      "surface-base": 1.19,
+      "surface-gray-1": 1.12,
+      "surface-gray-2": 1.07
+    },
+    "dark": {
+      "surface-base": 1.65,
+      "surface-gray-1": 1.52,
+      "surface-gray-2": 1.34
+    }
+  },
+  "text-ink-violet-2": {
+    "light": {
+      "surface-base": 1.4,
+      "surface-gray-1": 1.32,
+      "surface-gray-2": 1.26
+    },
+    "dark": {
+      "surface-base": 1.85,
+      "surface-gray-1": 1.7,
+      "surface-gray-2": 1.5
+    }
+  },
+  "text-ink-violet-3": {
+    "light": {
+      "surface-base": 1.6,
+      "surface-gray-1": 1.51,
+      "surface-gray-2": 1.44
+    },
+    "dark": {
+      "surface-base": 1.83,
+      "surface-gray-1": 1.68,
+      "surface-gray-2": 1.48
+    }
+  },
+  "text-ink-violet-4": {
+    "light": {
+      "surface-base": 2.22,
+      "surface-gray-1": 2.09,
+      "surface-gray-2": 2
+    },
+    "dark": {
+      "surface-base": 2.39,
+      "surface-gray-1": 2.2,
+      "surface-gray-2": 1.94
+    }
+  },
+  "text-ink-violet-5": {
+    "light": {
+      "surface-base": 4.79,
+      "surface-gray-1": 4.51,
+      "surface-gray-2": 4.32
+    },
+    "dark": {
+      "surface-base": 3.12,
+      "surface-gray-1": 2.87,
+      "surface-gray-2": 2.54
+    }
+  },
+  "text-ink-violet-6": {
+    "light": {
+      "surface-base": 5.32,
+      "surface-gray-1": 5.01,
+      "surface-gray-2": 4.79
+    },
+    "dark": {
+      "surface-base": 5.13,
+      "surface-gray-1": 4.71,
+      "surface-gray-2": 4.16
+    }
+  },
+  "text-ink-violet-7": {
+    "light": {
+      "surface-base": 8.35,
+      "surface-gray-1": 7.86,
+      "surface-gray-2": 7.53
+    },
+    "dark": {
+      "surface-base": 8.54,
+      "surface-gray-1": 7.85,
+      "surface-gray-2": 6.93
+    }
+  },
+  "text-ink-violet-8": {
+    "light": {
+      "surface-base": 11.65,
+      "surface-gray-1": 10.97,
+      "surface-gray-2": 10.5
+    },
+    "dark": {
+      "surface-base": 9.31,
+      "surface-gray-1": 8.56,
+      "surface-gray-2": 7.56
+    }
+  },
+  "text-ink-violet-9": {
+    "light": {
+      "surface-base": 15.42,
+      "surface-gray-1": 14.52,
+      "surface-gray-2": 13.9
+    },
+    "dark": {
+      "surface-base": 10.96,
+      "surface-gray-1": 10.08,
+      "surface-gray-2": 8.9
+    }
+  },
+  "text-ink-yellow-1": {
+    "light": {
+      "surface-base": 1.08,
+      "surface-gray-1": 1.01,
+      "surface-gray-2": 1.03
+    },
+    "dark": {
+      "surface-base": 1.98,
+      "surface-gray-1": 1.82,
+      "surface-gray-2": 1.61
+    }
+  },
+  "text-ink-yellow-2": {
+    "light": {
+      "surface-base": 1.22,
+      "surface-gray-1": 1.15,
+      "surface-gray-2": 1.1
+    },
+    "dark": {
+      "surface-base": 2.58,
+      "surface-gray-1": 2.37,
+      "surface-gray-2": 2.09
+    }
+  },
+  "text-ink-yellow-3": {
+    "light": {
+      "surface-base": 1.32,
+      "surface-gray-1": 1.24,
+      "surface-gray-2": 1.19
+    },
+    "dark": {
+      "surface-base": 4.31,
+      "surface-gray-1": 3.96,
+      "surface-gray-2": 3.5
+    }
+  },
+  "text-ink-yellow-4": {
+    "light": {
+      "surface-base": 1.5,
+      "surface-gray-1": 1.41,
+      "surface-gray-2": 1.35
+    },
+    "dark": {
+      "surface-base": 4.62,
+      "surface-gray-1": 4.25,
+      "surface-gray-2": 3.75
+    }
+  },
+  "text-ink-yellow-5": {
+    "light": {
+      "surface-base": 1.8,
+      "surface-gray-1": 1.7,
+      "surface-gray-2": 1.63
+    },
+    "dark": {
+      "surface-base": 6.46,
+      "surface-gray-1": 5.94,
+      "surface-gray-2": 5.25
+    }
+  },
+  "text-ink-yellow-6": {
+    "light": {
+      "surface-base": 3.84,
+      "surface-gray-1": 3.61,
+      "surface-gray-2": 3.46
+    },
+    "dark": {
+      "surface-base": 10.37,
+      "surface-gray-1": 9.53,
+      "surface-gray-2": 8.41
+    }
+  },
+  "text-ink-yellow-7": {
+    "light": {
+      "surface-base": 5.05,
+      "surface-gray-1": 4.75,
+      "surface-gray-2": 4.55
+    },
+    "dark": {
+      "surface-base": 12.74,
+      "surface-gray-1": 11.71,
+      "surface-gray-2": 10.34
+    }
+  },
+  "text-ink-yellow-8": {
+    "light": {
+      "surface-base": 6.09,
+      "surface-gray-1": 5.74,
+      "surface-gray-2": 5.49
+    },
+    "dark": {
+      "surface-base": 14.16,
+      "surface-gray-1": 13.02,
+      "surface-gray-2": 11.49
+    }
+  },
+  "text-ink-yellow-9": {
+    "light": {
+      "surface-base": 8.58,
+      "surface-gray-1": 8.08,
+      "surface-gray-2": 7.73
+    },
+    "dark": {
+      "surface-base": 15.52,
+      "surface-gray-1": 14.26,
+      "surface-gray-2": 12.59
+    }
+  },
+  "text-ink-orange-1": {
+    "light": {
+      "surface-base": 1.12,
+      "surface-gray-1": 1.06,
+      "surface-gray-2": 1.01
+    },
+    "dark": {
+      "surface-base": 1.42,
+      "surface-gray-1": 1.3,
+      "surface-gray-2": 1.15
+    }
+  },
+  "text-ink-orange-2": {
+    "light": {
+      "surface-base": 1.27,
+      "surface-gray-1": 1.2,
+      "surface-gray-2": 1.15
+    },
+    "dark": {
+      "surface-base": 1.73,
+      "surface-gray-1": 1.59,
+      "surface-gray-2": 1.41
+    }
+  },
+  "text-ink-orange-3": {
+    "light": {
+      "surface-base": 1.47,
+      "surface-gray-1": 1.38,
+      "surface-gray-2": 1.32
+    },
+    "dark": {
+      "surface-base": 2.17,
+      "surface-gray-1": 1.99,
+      "surface-gray-2": 1.76
+    }
+  },
+  "text-ink-orange-4": {
+    "light": {
+      "surface-base": 1.85,
+      "surface-gray-1": 1.74,
+      "surface-gray-2": 1.67
+    },
+    "dark": {
+      "surface-base": 2.72,
+      "surface-gray-1": 2.5,
+      "surface-gray-2": 2.21
+    }
+  },
+  "text-ink-orange-5": {
+    "light": {
+      "surface-base": 3.19,
+      "surface-gray-1": 3,
+      "surface-gray-2": 2.87
+    },
+    "dark": {
+      "surface-base": 5.32,
+      "surface-gray-1": 4.89,
+      "surface-gray-2": 4.32
+    }
+  },
+  "text-ink-orange-6": {
+    "light": {
+      "surface-base": 4.01,
+      "surface-gray-1": 3.78,
+      "surface-gray-2": 3.61
+    },
+    "dark": {
+      "surface-base": 5.63,
+      "surface-gray-1": 5.18,
+      "surface-gray-2": 4.57
+    }
+  },
+  "text-ink-orange-7": {
+    "light": {
+      "surface-base": 5.44,
+      "surface-gray-1": 5.13,
+      "surface-gray-2": 4.91
+    },
+    "dark": {
+      "surface-base": 7.49,
+      "surface-gray-1": 6.89,
+      "surface-gray-2": 6.08
+    }
+  },
+  "text-ink-orange-8": {
+    "light": {
+      "surface-base": 7.06,
+      "surface-gray-1": 6.65,
+      "surface-gray-2": 6.37
+    },
+    "dark": {
+      "surface-base": 9.48,
+      "surface-gray-1": 8.71,
+      "surface-gray-2": 7.69
+    }
+  },
+  "text-ink-orange-9": {
+    "light": {
+      "surface-base": 10.92,
+      "surface-gray-1": 10.28,
+      "surface-gray-2": 9.84
+    },
+    "dark": {
+      "surface-base": 12.45,
+      "surface-gray-1": 11.45,
+      "surface-gray-2": 10.11
+    }
+  },
+  "text-ink-teal-1": {
+    "light": {
+      "surface-base": 1.11,
+      "surface-gray-1": 1.04,
+      "surface-gray-2": 1
+    },
+    "dark": {
+      "surface-base": 1.43,
+      "surface-gray-1": 1.31,
+      "surface-gray-2": 1.16
+    }
+  },
+  "text-ink-teal-2": {
+    "light": {
+      "surface-base": 1.34,
+      "surface-gray-1": 1.26,
+      "surface-gray-2": 1.2
+    },
+    "dark": {
+      "surface-base": 1.75,
+      "surface-gray-1": 1.61,
+      "surface-gray-2": 1.42
+    }
+  },
+  "text-ink-teal-3": {
+    "light": {
+      "surface-base": 1.53,
+      "surface-gray-1": 1.44,
+      "surface-gray-2": 1.38
+    },
+    "dark": {
+      "surface-base": 2.27,
+      "surface-gray-1": 2.08,
+      "surface-gray-2": 1.84
+    }
+  },
+  "text-ink-teal-4": {
+    "light": {
+      "surface-base": 1.8,
+      "surface-gray-1": 1.7,
+      "surface-gray-2": 1.63
+    },
+    "dark": {
+      "surface-base": 3.08,
+      "surface-gray-1": 2.84,
+      "surface-gray-2": 2.5
+    }
+  },
+  "text-ink-teal-5": {
+    "light": {
+      "surface-base": 2.39,
+      "surface-gray-1": 2.25,
+      "surface-gray-2": 2.16
+    },
+    "dark": {
+      "surface-base": 5.61,
+      "surface-gray-1": 5.15,
+      "surface-gray-2": 4.55
+    }
+  },
+  "text-ink-teal-6": {
+    "light": {
+      "surface-base": 4.51,
+      "surface-gray-1": 4.25,
+      "surface-gray-2": 4.07
+    },
+    "dark": {
+      "surface-base": 7.58,
+      "surface-gray-1": 6.97,
+      "surface-gray-2": 6.15
+    }
+  },
+  "text-ink-teal-7": {
+    "light": {
+      "surface-base": 5.7,
+      "surface-gray-1": 5.36,
+      "surface-gray-2": 5.13
+    },
+    "dark": {
+      "surface-base": 10.84,
+      "surface-gray-1": 9.97,
+      "surface-gray-2": 8.8
+    }
+  },
+  "text-ink-teal-8": {
+    "light": {
+      "surface-base": 7.79,
+      "surface-gray-1": 7.34,
+      "surface-gray-2": 7.02
+    },
+    "dark": {
+      "surface-base": 13.54,
+      "surface-gray-1": 12.45,
+      "surface-gray-2": 10.99
+    }
+  },
+  "text-ink-teal-9": {
+    "light": {
+      "surface-base": 10.76,
+      "surface-gray-1": 10.13,
+      "surface-gray-2": 9.7
+    },
+    "dark": {
+      "surface-base": 14.53,
+      "surface-gray-1": 13.36,
+      "surface-gray-2": 11.79
+    }
+  },
+  "text-ink-cyan-1": {
+    "light": {
+      "surface-base": 1.12,
+      "surface-gray-1": 1.05,
+      "surface-gray-2": 1.01
+    },
+    "dark": {
+      "surface-base": 1.48,
+      "surface-gray-1": 1.36,
+      "surface-gray-2": 1.2
+    }
+  },
+  "text-ink-cyan-2": {
+    "light": {
+      "surface-base": 1.33,
+      "surface-gray-1": 1.25,
+      "surface-gray-2": 1.2
+    },
+    "dark": {
+      "surface-base": 1.98,
+      "surface-gray-1": 1.82,
+      "surface-gray-2": 1.61
+    }
+  },
+  "text-ink-cyan-3": {
+    "light": {
+      "surface-base": 1.44,
+      "surface-gray-1": 1.36,
+      "surface-gray-2": 1.3
+    },
+    "dark": {
+      "surface-base": 2.8,
+      "surface-gray-1": 2.58,
+      "surface-gray-2": 2.27
+    }
+  },
+  "text-ink-cyan-4": {
+    "light": {
+      "surface-base": 1.68,
+      "surface-gray-1": 1.58,
+      "surface-gray-2": 1.51
+    },
+    "dark": {
+      "surface-base": 3.7,
+      "surface-gray-1": 3.4,
+      "surface-gray-2": 3
+    }
+  },
+  "text-ink-cyan-5": {
+    "light": {
+      "surface-base": 2.19,
+      "surface-gray-1": 2.06,
+      "surface-gray-2": 1.97
+    },
+    "dark": {
+      "surface-base": 5.64,
+      "surface-gray-1": 5.18,
+      "surface-gray-2": 4.58
+    }
+  },
+  "text-ink-cyan-6": {
+    "light": {
+      "surface-base": 3.88,
+      "surface-gray-1": 3.65,
+      "surface-gray-2": 3.5
+    },
+    "dark": {
+      "surface-base": 7.76,
+      "surface-gray-1": 7.13,
+      "surface-gray-2": 6.3
+    }
+  },
+  "text-ink-cyan-7": {
+    "light": {
+      "surface-base": 4.59,
+      "surface-gray-1": 4.32,
+      "surface-gray-2": 4.14
+    },
+    "dark": {
+      "surface-base": 9.52,
+      "surface-gray-1": 8.76,
+      "surface-gray-2": 7.73
+    }
+  },
+  "text-ink-cyan-8": {
+    "light": {
+      "surface-base": 7.49,
+      "surface-gray-1": 7.05,
+      "surface-gray-2": 6.75
+    },
+    "dark": {
+      "surface-base": 12.46,
+      "surface-gray-1": 11.46,
+      "surface-gray-2": 10.11
+    }
+  },
+  "text-ink-cyan-9": {
+    "light": {
+      "surface-base": 10.1,
+      "surface-gray-1": 9.51,
+      "surface-gray-2": 9.1
+    },
+    "dark": {
+      "surface-base": 14.96,
+      "surface-gray-1": 13.76,
+      "surface-gray-2": 12.14
+    }
+  },
+  "text-ink-purple-1": {
+    "light": {
+      "surface-base": 1.17,
+      "surface-gray-1": 1.1,
+      "surface-gray-2": 1.05
+    },
+    "dark": {
+      "surface-base": 1.21,
+      "surface-gray-1": 1.11,
+      "surface-gray-2": 1.02
+    }
+  },
+  "text-ink-purple-2": {
+    "light": {
+      "surface-base": 1.37,
+      "surface-gray-1": 1.29,
+      "surface-gray-2": 1.23
+    },
+    "dark": {
+      "surface-base": 1.41,
+      "surface-gray-1": 1.29,
+      "surface-gray-2": 1.14
+    }
+  },
+  "text-ink-purple-3": {
+    "light": {
+      "surface-base": 1.67,
+      "surface-gray-1": 1.57,
+      "surface-gray-2": 1.5
+    },
+    "dark": {
+      "surface-base": 1.85,
+      "surface-gray-1": 1.7,
+      "surface-gray-2": 1.5
+    }
+  },
+  "text-ink-purple-4": {
+    "light": {
+      "surface-base": 2.88,
+      "surface-gray-1": 2.72,
+      "surface-gray-2": 2.6
+    },
+    "dark": {
+      "surface-base": 2.48,
+      "surface-gray-1": 2.28,
+      "surface-gray-2": 2.01
+    }
+  },
+  "text-ink-purple-5": {
+    "light": {
+      "surface-base": 4.8,
+      "surface-gray-1": 4.52,
+      "surface-gray-2": 4.33
+    },
+    "dark": {
+      "surface-base": 4.87,
+      "surface-gray-1": 4.47,
+      "surface-gray-2": 3.95
+    }
+  },
+  "text-ink-purple-6": {
+    "light": {
+      "surface-base": 5.31,
+      "surface-gray-1": 5,
+      "surface-gray-2": 4.78
+    },
+    "dark": {
+      "surface-base": 5.13,
+      "surface-gray-1": 4.72,
+      "surface-gray-2": 4.17
+    }
+  },
+  "text-ink-purple-7": {
+    "light": {
+      "surface-base": 7.68,
+      "surface-gray-1": 7.23,
+      "surface-gray-2": 6.92
+    },
+    "dark": {
+      "surface-base": 7.6,
+      "surface-gray-1": 6.99,
+      "surface-gray-2": 6.17
+    }
+  },
+  "text-ink-purple-8": {
+    "light": {
+      "surface-base": 9.59,
+      "surface-gray-1": 9.03,
+      "surface-gray-2": 8.64
+    },
+    "dark": {
+      "surface-base": 9.73,
+      "surface-gray-1": 8.95,
+      "surface-gray-2": 7.9
+    }
+  },
+  "text-ink-purple-9": {
+    "light": {
+      "surface-base": 13.74,
+      "surface-gray-1": 12.93,
+      "surface-gray-2": 12.38
+    },
+    "dark": {
+      "surface-base": 11.78,
+      "surface-gray-1": 10.83,
+      "surface-gray-2": 9.56
+    }
+  },
+  "text-ink-pink-1": {
+    "light": {
+      "surface-base": 1.16,
+      "surface-gray-1": 1.1,
+      "surface-gray-2": 1.05
+    },
+    "dark": {
+      "surface-base": 1.41,
+      "surface-gray-1": 1.29,
+      "surface-gray-2": 1.14
+    }
+  },
+  "text-ink-pink-2": {
+    "light": {
+      "surface-base": 1.31,
+      "surface-gray-1": 1.23,
+      "surface-gray-2": 1.18
+    },
+    "dark": {
+      "surface-base": 1.67,
+      "surface-gray-1": 1.54,
+      "surface-gray-2": 1.36
+    }
+  },
+  "text-ink-pink-3": {
+    "light": {
+      "surface-base": 1.61,
+      "surface-gray-1": 1.52,
+      "surface-gray-2": 1.45
+    },
+    "dark": {
+      "surface-base": 2.14,
+      "surface-gray-1": 1.97,
+      "surface-gray-2": 1.74
+    }
+  },
+  "text-ink-pink-4": {
+    "light": {
+      "surface-base": 2.43,
+      "surface-gray-1": 2.29,
+      "surface-gray-2": 2.19
+    },
+    "dark": {
+      "surface-base": 3.07,
+      "surface-gray-1": 2.82,
+      "surface-gray-2": 2.49
+    }
+  },
+  "text-ink-pink-5": {
+    "light": {
+      "surface-base": 3.62,
+      "surface-gray-1": 3.41,
+      "surface-gray-2": 3.27
+    },
+    "dark": {
+      "surface-base": 4.78,
+      "surface-gray-1": 4.39,
+      "surface-gray-2": 3.88
+    }
+  },
+  "text-ink-pink-6": {
+    "light": {
+      "surface-base": 4.47,
+      "surface-gray-1": 4.21,
+      "surface-gray-2": 4.03
+    },
+    "dark": {
+      "surface-base": 5.36,
+      "surface-gray-1": 4.93,
+      "surface-gray-2": 4.35
+    }
+  },
+  "text-ink-pink-7": {
+    "light": {
+      "surface-base": 7.17,
+      "surface-gray-1": 6.75,
+      "surface-gray-2": 6.46
+    },
+    "dark": {
+      "surface-base": 6.82,
+      "surface-gray-1": 6.27,
+      "surface-gray-2": 5.53
+    }
+  },
+  "text-ink-pink-8": {
+    "light": {
+      "surface-base": 9.73,
+      "surface-gray-1": 9.16,
+      "surface-gray-2": 8.77
+    },
+    "dark": {
+      "surface-base": 8.93,
+      "surface-gray-1": 8.21,
+      "surface-gray-2": 7.25
+    }
+  },
+  "text-ink-pink-9": {
+    "light": {
+      "surface-base": 13.61,
+      "surface-gray-1": 12.81,
+      "surface-gray-2": 12.26
+    },
+    "dark": {
+      "surface-base": 11.51,
+      "surface-gray-1": 10.58,
+      "surface-gray-2": 9.34
+    }
+  },
+  "text-ink-blue-link": {
+    "light": {
+      "surface-base": 3.37,
+      "surface-gray-1": 3.17,
+      "surface-gray-2": 3.03
+    },
+    "dark": {
+      "surface-base": 3.48,
+      "surface-gray-1": 3.2,
+      "surface-gray-2": 2.82
+    }
+  }
+}

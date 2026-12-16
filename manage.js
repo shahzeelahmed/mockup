@@ -1,6 +1,8 @@
 import { $ } from 'bun'
 
+import { saveAudit } from './audits.js'
 import { saveInspo } from './inspos.js'
+import { checkRound, isGatedStatus, printCheck } from './round-check.js'
 import {
   initializeMetadata,
   listDirectories,
@@ -15,7 +17,7 @@ import {
 const root = import.meta.dir
 const [command, slug, value] = Bun.argv.slice(2)
 const usage =
-  'Usage: bun manage.js index | fork <slug> <new-slug> | status <slug> <status> | inspo <slug> <metadata.json> | delete <slug>'
+  'Usage: bun manage.js index | fork <slug> <new-slug> | status <slug> <status> | inspo <slug> <metadata.json> | audit <slug> <audit.json> | check <slug> | accept <slug> <finding title> | delete <slug>'
 
 const designFile = (round) => `${root}/mockups/${round}/design.json`
 
@@ -58,6 +60,10 @@ if (command === 'inspo') {
   if (!value) throw new Error('Usage: bun manage.js inspo <slug> <metadata.json>')
 
   await saveInspo(root, slug, await Bun.file(value).json())
+} else if (command === 'audit') {
+  if (!value) throw new Error('Usage: bun manage.js audit <slug> <audit.json>')
+
+  await saveAudit(root, slug, await Bun.file(value).json())
 } else if (command === 'fork') {
   await forkRound(await findRound(), value)
 } else if (command === 'status') {
@@ -65,7 +71,32 @@ if (command === 'inspo') {
 
   if (!statuses.includes(value)) throw new Error(`Status must be: ${statuses.join(', ')}`)
 
-  await writeJson(designFile(slug), { ...(await Bun.file(designFile(slug)).json()), status: value })
+  const metadata = await Bun.file(designFile(slug)).json()
+
+  if (isGatedStatus(value)) {
+    const result = await checkRound(root, slug, metadata)
+
+    printCheck(result)
+
+    if (result.blocking.length) throw new Error(`${slug} stays ${metadata.status}: fix or accept the findings above`)
+  }
+
+  await writeJson(designFile(slug), { ...metadata, status: value })
+} else if (command === 'check') {
+  await findRound()
+
+  const result = await checkRound(root, slug, await Bun.file(designFile(slug)).json())
+
+  printCheck(result)
+  process.exitCode = result.blocking.length ? 1 : 0
+} else if (command === 'accept') {
+  await findRound()
+
+  if (!value) throw new Error('Usage: bun manage.js accept <slug> "<finding title>"')
+
+  const metadata = await Bun.file(designFile(slug)).json()
+
+  await writeJson(designFile(slug), { ...metadata, accepted: [...new Set([...(metadata.accepted ?? []), value])] })
 } else if (command === 'delete') {
   await trashRound(root, slug)
 } else if (command !== 'index') {

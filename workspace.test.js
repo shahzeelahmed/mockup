@@ -42,7 +42,7 @@ test('fork keeps the parent and rejects overwrites and traversal', async () => {
   const root = await temporaryRoot()
 
   try {
-    for (const name of ['manage.js', 'workspace.js', 'gallery.html', 'inspos.js']) {
+    for (const name of ['manage.js', 'workspace.js', 'gallery.html', 'inspos.js', 'audits.js', 'round-check.js', 'audit.js', 'audit-page.js', 'audit-rules.js', 'audit-report.js', 'lint-design.js', 'ink-contrast.json']) {
       await Bun.write(`${root}/${name}`, Bun.file(`${import.meta.dir}/${name}`))
     }
 
@@ -57,9 +57,9 @@ test('fork keeps the parent and rejects overwrites and traversal', async () => {
 
     const run = (...args) => Bun.spawnSync([process.execPath, `${root}/manage.js`, ...args]).exitCode
 
-    expect(run('status', 'example', 'selected')).toBe(0)
+    expect(run('status', 'example', 'superseded')).toBe(0)
     expect(run('fork', 'example', 'example-v2')).toBe(0)
-    expect((await Bun.file(`${root}/mockups/example/design.json`).json()).status).toBe('selected')
+    expect((await Bun.file(`${root}/mockups/example/design.json`).json()).status).toBe('superseded')
     expect((await Bun.file(`${root}/mockups/example-v2/design.json`).json()).parent).toBe('example')
     expect(await Bun.file(`${root}/mockups/example-v2/mockup.html`).exists()).toBe(false)
     expect(await Bun.file(`${root}/mockups/example-v2/thumbnail.png`).exists()).toBe(false)
