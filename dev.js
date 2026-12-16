@@ -1,4 +1,5 @@
 import { createServer } from 'vite'
+import http from 'node:http'
 import { mockupConfig } from './config.js'
 import { trashRound, writeGallery } from './workspace.js'
 const root = import.meta.dir
@@ -19,6 +20,81 @@ const galleryStale = async () => {
 const buildGallery = () => Bun.spawn(['bun', 'build-gallery.js'], { cwd: root, stdout: 'inherit', stderr: 'inherit' }).exited
 
 let galleryTimer
+const port = Number(process.env.PORT ?? 4818)
+
+let nextLivePort = port + 1
+
+const liveRounds = new Map()
+
+const startLiveRound = async (slug) => {
+  const livePort = nextLivePort++
+  const child = Bun.spawn(['bun', 'live.js', slug, String(livePort)], { cwd: root, stdout: 'pipe', stderr: 'inherit' })
+  const reader = child.stdout.getReader()
+  const decoder = new TextDecoder()
+
+  const readChunk = async () => {
+    const { value, done } = await reader.read()
+
+    if (done) return null
+
+    const text = decoder.decode(value)
+
+    process.stdout.write(text)
+
+    return text
+  }
+
+  const drain = async () => {
+    while ((await readChunk()) !== null);
+  }
+
+  for (;;) {
+    const text = await readChunk()
+
+    if (text === null) throw new Error(`Live server for ${slug} exited`)
+    if (text.includes(`ready ${slug}`)) break
+  }
+
+  drain()
+  child.exited.then(() => liveRounds.delete(slug))
+
+  return { port: livePort, child }
+}
+
+const liveRoundPort = async (slug) => {
+  if (!liveRounds.has(slug)) liveRounds.set(slug, startLiveRound(slug).catch((error) => {
+    liveRounds.delete(slug)
+    throw error
+  }))
+
+  const { port } = await liveRounds.get(slug)
+
+  return port
+}
+
+const liveSlug = (url) => new URL(url, 'http://localhost').pathname.match(/^\/mockups\/live\/([a-z0-9-]+)(\/.*)?$/)
+
+const proxyLiveRequest = (request, response, port) => {
+  const upstream = http.request({ host: '127.0.0.1', port, path: request.url, method: request.method, headers: request.headers }, (reply) => {
+    response.writeHead(reply.statusCode, reply.headers)
+    reply.pipe(response)
+  })
+
+  upstream.on('error', (error) => {
+    response.statusCode = 502
+    response.end(error.message)
+  })
+  request.pipe(upstream)
+}
+
+const stopLiveRounds = async () => {
+  for (const round of liveRounds.values()) (await round.catch(() => null))?.child.kill()
+
+  process.exit()
+}
+
+process.on('SIGINT', stopLiveRounds)
+process.on('SIGTERM', stopLiveRounds)
 
 const queueGalleryBuild = () => {
   clearTimeout(galleryTimer)
@@ -42,6 +118,31 @@ config.plugins.push({ name: 'workspace-gallery', configureServer(server) {
       return response.end()
     }
     if (!pathname.startsWith('/mockups/')) return next()
+    const font = pathname.match(/^\/mockups\/fonts\/([\w.-]+)$/)
+    if (font) {
+      const file = Bun.file(`${root}/fonts/${font[1]}`)
+      if (!(await file.exists())) return next()
+      response.setHeader('Content-Type', file.type)
+      return response.end(await file.bytes())
+    }
+    const live = liveSlug(request.url)
+    if (live) {
+      if (!(await Bun.file(`${root}/mockups/${live[1]}/Mockup.vue`).exists())) {
+        response.statusCode = 404
+        return response.end()
+      }
+      if (!live[2]) {
+        response.statusCode = 301
+        response.setHeader('Location', `/mockups/live/${live[1]}/${new URL(request.url, 'http://localhost').search}`)
+        return response.end()
+      }
+      try {
+        return proxyLiveRequest(request, response, await liveRoundPort(live[1]))
+      } catch (error) {
+        response.statusCode = 500
+        return response.end(error.message)
+      }
+    }
     if (request.method === 'DELETE' && pathname.startsWith('/mockups/api/rounds/')) {
       try {
         await trashRound(root, decodeURIComponent(pathname.slice('/mockups/api/rounds/'.length)))
@@ -94,7 +195,7 @@ const watch = {
   ignored: ['**/.dist/**', '**/.vite-cache/**', '**/.trash/**', '**/mockup.html', '**/gallery.html', '**/*.webp'],
 }
 
-const server = await createServer({ ...config, server: { host: '127.0.0.1', port: 4818, strictPort: true,
+const server = await createServer({ ...config, server: { host: '127.0.0.1', port, strictPort: true,
   fs: { allow: [root] }, watch } })
 await server.listen()
-console.log(`Gallery: http://127.0.0.1:4818/mockups/\nLive ${slug}: http://127.0.0.1:4818/`)
+console.log(`Gallery: http://127.0.0.1:${port}/mockups/\nLive ${slug}: http://127.0.0.1:${port}/`)

@@ -27,6 +27,7 @@
             </div>
           </template>
         </Popover>
+        <Button icon="lucide-external-link" variant="ghost" size="sm" tooltip="Open live" :href="`/mockups/live/${project.current.slug}`" :aria-label="`Open ${project.title} live`" />
         <Dropdown :options="menu" align="end"><Button icon="lucide-ellipsis" variant="ghost" size="sm" :aria-label="`More options for ${project.title}`" /></Dropdown>
       </div>
       <p class="project-meta"><span>Round {{ project.current.version }}</span><span class="meta-divider">·</span><span class="status-dot" :class="project.current.status" />{{ titleCase(project.current.status) }}<span v-if="project.current.selectedVariant" class="selected-variant">{{ project.current.selectedVariant }}</span><Button v-if="project.history.filter(round => round.built).length > 1" class="compare-link" size="xs" label="Compare" icon-left="lucide-columns-2" @click="$emit('compare', project)" /></p>
