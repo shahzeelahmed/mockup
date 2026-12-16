@@ -63,7 +63,7 @@ Two scales, same sizes: `text-*` (1.15) for single lines, `text-p-*` (1.5) for a
 | `3xl` | 20 | prominent titles, headline numbers |
 | `4xl` | 24 | the cap: nothing on a page is larger |
 
-Sentence case everywhere. Never `uppercase` or tracked-out caps for a heading; a quiet label is `text-sm text-ink-gray-5`.
+Sentence case everywhere. Never `uppercase` or tracked-out caps for a heading; a quiet label is `text-sm text-ink-gray-6`.
 
 ### Ink, surface, outline
 
@@ -72,11 +72,11 @@ Sentence case everywhere. Never `uppercase` or tracked-out caps for a heading; a
 | `gray-9` | strongest values, page default |
 | `gray-8` | titles, primary content |
 | `gray-7` | secondary values, table cells |
-| `gray-6` | descriptions, field labels |
-| `gray-5` | meta, timestamps, counts |
+| `gray-6` | descriptions, field labels, meta, timestamps, counts |
+| `gray-5` | disabled text only: 4.17:1, under the 4.5:1 that readable text needs |
 | `gray-4` | icons, placeholders, decorative glyphs |
 
-`text-ink-red-5` negative, `text-ink-green-5` positive. Hover fills are `surface-gray-2` (gray-1 vanishes on elevated dark surfaces). Status dots `bg-surface-{red,amber,blue,green}-7`. Borders `outline-gray-1`/`2`; focus rings are global, never add your own. Never `bg-surface-sidebar` (transparent in dark); use `bg-surface-alpha-sidebar`.
+`text-ink-red-6` negative, `text-ink-green-7` positive, `text-ink-amber-8` for amber text: the lightest steps that reach 4.5:1 in both themes. `ink-contrast.json` holds every ink's ratio; `bun lint-design.js` flags readable text under 4.5:1. Hover fills are `surface-gray-2` (gray-1 vanishes on elevated dark surfaces). Status dots `bg-surface-{red,amber,blue,green}-7`. Borders `outline-gray-1`/`2`; focus rings are global, never add your own. Never `bg-surface-sidebar` (transparent in dark); use `bg-surface-alpha-sidebar`.
 
 Radius: `rounded-1` tags, `rounded-4` inputs, buttons, rows (default), `rounded-5` cards, `rounded-6` popovers and floating panels, `rounded-7` the Dialog shell (what the stock Dialog ships). Elevation: dialog `elevation-2` + `shadow-xl`, dropdown `elevation-2` + `shadow-2xl`.
 
@@ -104,7 +104,7 @@ Start from the shape the screen already is, then design inside it.
 | Compose | Focused page without the sidebar, prose column `max-w-[770px]` |
 
 - The sidebar earns its width: saved views with live counts (by status, owner or priority), never two lonely items or bare initials. Collapse it to icons only with real icons and tooltips.
-- Group headers, column headers and saved views show their count in `text-ink-gray-5`.
+- Group headers, column headers and saved views show their count in `text-ink-gray-6`.
 - Every list and board has an empty state and a "no matches" state with a reset.
 
 ### Icons and status
@@ -141,7 +141,7 @@ Learned from real feedback across many rounds. These are what make a mockup look
 - Tab text + icon in `--ink-{hue}-7`; 2px `--ink-{hue}-6` hairline along the tab top.
 - Visible side ports: 9px rings (`--surface-base` fill, 1.5px `--outline-gray-4`), centred on
   the card, not the tab.
-- Body: 14px semibold label, 12px `--ink-gray-5` detail, one line each, 10px/12px padding.
+- Body: 14px semibold label, 12px `--ink-gray-6` detail, one line each, 10px/12px padding.
 - Dashed footer (`--outline-gray-2`): status dot + label left, timing right.
 - Timing in Inter `tabular-nums`, not monospace.
 - One shared `filter: drop-shadow(...)` on the wrapper so tab and card cast one silhouette.
@@ -159,7 +159,7 @@ Learned from real feedback across many rounds. These are what make a mockup look
 ## Inspector side panel (C1, approved)
 
 - Panel = same language as the block: P3 tab with hue hairline on the panel's top edge,
-  then a header with the step's title (15px semibold) + detail (12px gray-5) and ghost
+  then a header with the step's title (15px semibold) + detail (12px gray-6) and ghost
   more/close buttons, then a dashed status strip (dot + status + timing).
 - Body: plain collapsible sections, NOT cards. Each section is a full-width 40px header row
   (chevron on the left that rotates, 13px medium title, gray-4 one-line summary on the right
