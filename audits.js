@@ -1,3 +1,5 @@
+import { previewFor, profileFor, profileForTarget } from './audit-scenarios.js'
+import { finishReview, validateCoverage } from './audit-decisions.js'
 import { listDirectories, validSlug, writeJson } from './workspace.js'
 
 const imageExtensions = new Set(['png', 'jpg', 'jpeg', 'webp'])
@@ -17,8 +19,15 @@ const list = (value, field) => {
   return value
 }
 
-const normalizeFinding = (finding, index) => {
+const normalizeFinding = (finding, index, profile) => {
   const priority = Number(finding.priority)
+  const preview = previewFor(finding.preview, profile)
+  const steps = text(finding.proof?.steps, 'proof steps')
+  const saw = text(finding.proof?.saw, 'proof result')
+  const tags = [...new Set(list(finding.tags, 'tags').map((tag) => text(tag, 'tag')).filter(Boolean))]
+
+  if (finding.preview != null && !profile) throw new Error('Unsupported preview for this target')
+  if (finding.preview != null && !preview) throw new Error(`Finding ${index + 1} needs a valid preview state, anchor, theme and width`)
 
   if (![1, 2, 3].includes(priority)) throw new Error(`Finding ${index + 1} needs a priority of 1, 2 or 3`)
   if (!text(finding.title, 'title')) throw new Error(`Finding ${index + 1} needs a title`)
@@ -29,6 +38,10 @@ const normalizeFinding = (finding, index) => {
     check: text(finding.check, 'check'),
     measure: text(finding.measure, 'measure'),
     fix: text(finding.fix, 'fix'),
+    ...(preview && { preview }),
+    ...(finding.rule && { rule: text(finding.rule, 'rule') }),
+    ...(steps && saw && { proof: { steps, saw } }),
+    ...(tags.length && { tags }),
   }
 }
 
@@ -55,17 +68,30 @@ const normalizeMarker = (marker, findingCount) => {
 export const normalizeAudit = (input) => {
   if (!text(input.title, 'title')) throw new Error('Give the audit a title')
 
-  const findings = list(input.findings, 'findings').map(normalizeFinding)
+  const profile = profileForTarget(input.target)
+  const findings = list(input.findings, 'findings').map((finding, index) => normalizeFinding(finding, index, profile))
+  const summary = list(input.summary, 'summary').map(cell => {
+    const label = text(cell.label, 'label')
+    const priority = label.match(/^P([123])\b/i)?.[1]
+    const count = priority && findings.filter(item => item.priority === Number(priority)).length
+
+    return { label, value: priority ? String(count) : text(String(cell.value), 'value') }
+  })
+
+  const simulator = input.simulator ?? (findings.some(item => item.preview) ? profile.id : undefined)
+
+  if (simulator != null && (!profile || profileFor(simulator) !== profile)) throw new Error('Unsupported preview for this target')
 
   return {
     title: text(input.title, 'title'),
+    ...(simulator && { simulator }),
     app: text(input.app, 'app'),
     target: text(input.target, 'target'),
     source: text(input.source, 'source'),
     date: text(input.date, 'date'),
     method: text(input.method, 'method'),
     notChecked: text(input.notChecked, 'notChecked'),
-    summary: list(input.summary, 'summary').map((cell) => ({ value: text(String(cell.value), 'value'), label: text(cell.label, 'label') })),
+    summary,
     checks: list(input.checks, 'checks').map((check) => normalizeCheck(check, findings.length)),
     findings,
     screens: list(input.screens, 'screens').map((screen) => ({
@@ -97,7 +123,11 @@ const copyScreens = async (destination, screens) => {
 export const saveAudit = async (root, slug, input) => {
   if (!validSlug(slug)) throw new Error('Use a kebab-case audit slug')
 
-  const audit = normalizeAudit(input)
+  const reviewed = input.review ? await finishReview(input) : input
+  const audit = normalizeAudit(reviewed)
+
+  if (reviewed.coverage) audit.coverage = validateCoverage(reviewed.coverage, audit)
+
   const destination = `${root}/audits/${slug}`
 
   audit.screens = await copyScreens(destination, audit.screens)
@@ -111,6 +141,23 @@ export const saveAudit = async (root, slug, input) => {
 const readAudit = async (directory, slug) => {
   const data = await Bun.file(`${directory}/${slug}/audit.json`).json()
   const audit = normalizeAudit(data)
+
+  const profile = profileForTarget(audit.target)
+
+  if (profile) {
+    const file = Bun.file(`${directory}/${slug}/replays.json`)
+    const replays = await file.exists() ? await file.json() : {}
+
+    for (const finding of audit.findings) {
+      const preview = previewFor(replays[finding.title], profile)
+
+      if (!finding.preview && preview) {
+        audit.simulator = profile.id
+        finding.preview = preview
+        finding.guided = true
+      }
+    }
+  }
 
   audit.screens = audit.screens.filter((screen) => /^screen-\d+\.(png|jpe?g|webp)$/.test(screen.image))
 

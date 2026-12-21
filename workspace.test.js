@@ -5,6 +5,12 @@ import { initializeMetadata, readRounds, writeGallery } from './workspace.js'
 
 const temporaryRoot = async () => (await $`mktemp -d`.text()).trim()
 
+const copyTools = async (root) => {
+  for (const name of ['manage.js', 'workspace.js', 'gallery.html', 'inspos.js', 'audits.js', 'audit-scenarios.js', 'simulator/profile.json', 'simulator/billing/profile.json', 'simulator/recorded/index.js', 'audit-protocol.js', 'audit-simulation.js', 'simulator-cache.js', 'audit-comparison.js', 'audit-decisions.js', 'round-check.js', 'audit.js', 'audit-sweep.js', 'sweep-page.js', 'audit-page.js', 'audit-evidence.js', 'audit-review.js', 'audit-rules.js', 'audit-report.js', 'lint-design.js', 'ink-contrast.json']) {
+    await Bun.write(`${root}/${name}`, Bun.file(`${import.meta.dir}/${name}`))
+  }
+}
+
 test('migration preserves notes and explicit metadata; gallery escapes embedded scripts', async () => {
   const root = await temporaryRoot()
 
@@ -42,9 +48,7 @@ test('fork keeps the parent and rejects overwrites and traversal', async () => {
   const root = await temporaryRoot()
 
   try {
-    for (const name of ['manage.js', 'workspace.js', 'gallery.html', 'inspos.js', 'audits.js', 'round-check.js', 'audit.js', 'audit-page.js', 'audit-rules.js', 'audit-report.js', 'lint-design.js', 'ink-contrast.json']) {
-      await Bun.write(`${root}/${name}`, Bun.file(`${import.meta.dir}/${name}`))
-    }
+    await copyTools(root)
 
     const files = {
       'Mockup.vue': '<template>Hello</template>',
@@ -70,3 +74,43 @@ test('fork keeps the parent and rejects overwrites and traversal', async () => {
     await $`rm -rf ${root}`
   }
 }, 30000)
+
+test('requires reviewed live drafts at the gallery command and permits standalone static imports', async () => {
+  const root = await temporaryRoot()
+
+  try {
+    await copyTools(root)
+
+    const run = (...args) => Bun.spawnSync([process.execPath, `${root}/manage.js`, ...args], { cwd: root })
+    const draft = {
+      title: 'Example',
+      target: '/example',
+      checks: [{ name: 'Fit', verdict: 'mixed', measure: 'Clipping', findings: [1] }],
+      findings: [{ title: 'Clipped label', priority: 2, check: 'Fit', measure: 'Only 20px', fix: 'Wrap labels.' }],
+      screens: [],
+    }
+
+    await Bun.write(`${root}/audit.json`, JSON.stringify(draft))
+
+    expect(run('audit', 'example', 'audit.json').exitCode).toBe(1)
+    expect(run('review', 'reviewed.json', 'audit.json').exitCode).toBe(0)
+    expect(run('audit', 'example', 'reviewed.json').exitCode).toBe(1)
+    expect(await Bun.file(`${root}/audits/example/audit.json`).exists()).toBe(false)
+
+    const reviewed = await Bun.file(`${root}/reviewed.json`).json()
+
+    reviewed.findings[0].decision = 'keep'
+
+    await Bun.write(`${root}/reviewed.json`, JSON.stringify(reviewed))
+
+    expect(run('audit', 'example', 'reviewed.json').exitCode).toBe(0)
+    expect(run('audit', 'static', 'audit.json', '--static').exitCode).toBe(0)
+
+    const saved = await Bun.file(`${root}/audits/example/audit.json`).json()
+
+    expect(saved.coverage.decisions[0]).toMatchObject({ from: ['1#1'], finding: 1, decision: 'keep' })
+    expect(saved.review).toBeUndefined()
+  } finally {
+    await $`rm -rf ${root}`
+  }
+})

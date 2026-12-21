@@ -1,11 +1,16 @@
 import { createServer } from 'vite'
 import http from 'node:http'
+import { profiles, simulatorPath } from './audit-scenarios.js'
+import { galleryPreview, previewFont, simulatorFile } from './simulator-cache.js'
 import { mockupConfig } from './config.js'
 import { trashRound, writeGallery } from './workspace.js'
 const root = import.meta.dir
 const slug = Bun.argv[2] ?? 'design-workspace-v1'
 const galleryDir = `${root}/mockups/design-workspace-v1`
 const gallerySource = /\/mockups\/design-workspace-v1\/[^/]+\.(vue|js|css)$/
+
+const simulatorBuilds = new Map()
+const gallerySettings = ['audit-scenarios.js', 'simulator/profile.json', 'simulator/billing/profile.json', 'simulator/recorded/index.js', 'simulator/examples.js'].map((file) => root + '/' + file)
 
 const galleryStale = async () => {
   const built = Bun.file(`${root}/gallery.html`)
@@ -14,7 +19,9 @@ const galleryStale = async () => {
 
   const sources = await Array.fromAsync(new Bun.Glob('*.{vue,js,css}').scan({ cwd: galleryDir }))
 
-  return sources.some(file => Bun.file(`${galleryDir}/${file}`).lastModified > built.lastModified)
+  const files = [...gallerySettings, ...sources.map(file => galleryDir + '/' + file)]
+
+  return files.some(file => Bun.file(file).lastModified > built.lastModified)
 }
 
 const buildGallery = () => Bun.spawn(['bun', 'build-gallery.js'], { cwd: root, stdout: 'inherit', stderr: 'inherit' }).exited
@@ -110,6 +117,34 @@ config.optimizeDeps = { entries: ['index.html'] }
 config.plugins.push({ name: 'workspace-gallery', configureServer(server) {
   server.middlewares.use(async (request, response, next) => {
     const pathname = new URL(request.url, 'http://localhost').pathname
+    const simulated = profiles.find((profile) => simulatorPath(profile) === pathname)
+    const previewFontFile = previewFont(pathname)
+
+    if (previewFontFile) {
+      response.setHeader('Content-Type', 'font/woff2')
+      response.setHeader('Access-Control-Allow-Origin', '*')
+      response.setHeader('Cache-Control', 'public, max-age=31536000, immutable')
+
+      return response.end(previewFontFile)
+    }
+
+    if (simulated) {
+      response.setHeader('Content-Type', 'text/plain; charset=utf-8')
+      response.setHeader('Cache-Control', 'no-store')
+
+      try {
+        if (!simulatorBuilds.has(simulated.id)) simulatorBuilds.set(simulated.id, simulatorFile(simulated).finally(() => simulatorBuilds.delete(simulated.id)))
+
+        const file = await simulatorBuilds.get(simulated.id)
+
+        return response.end(await galleryPreview(file, 'http://' + request.headers.host))
+      } catch (error) {
+        console.error(error.message)
+        response.statusCode = 503
+        return response.end('Component preview unavailable')
+      }
+    }
+
     const isPage = request.headers.accept?.includes('text/html')
     if (isPage && /^\/(audits|inspos)(\/[a-z0-9-]+)?\/?$/.test(pathname)) request.url = '/'
     if (pathname === '/mockups') {
@@ -185,7 +220,7 @@ config.plugins.push({ name: 'workspace-gallery', configureServer(server) {
     response.end(await file.bytes())
   })
   server.watcher.on('change', file => {
-    if (gallerySource.test(file)) return queueGalleryBuild()
+    if (gallerySource.test(file) || gallerySettings.includes(file)) return queueGalleryBuild()
     if (file.endsWith('/design.json') || file.endsWith('/notes.md') || file.endsWith('/inspo.json')) writeGallery(root)
   })
 } })

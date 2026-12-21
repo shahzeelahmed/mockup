@@ -47,3 +47,28 @@ test('rejects a bad slug, priority, verdict, marker or check link', async () => 
     await $`rm -rf ${root}`
   }
 })
+
+test('round-trips live anchors and rejects unsupported previews', async () => {
+  const root = (await $`mktemp -d`.text()).trim()
+  const preview = { state: 'retry', anchor: 'alert', theme: 'dark', width: 390 }
+  const data = (options, target = '/dashboard/servers/new') => audit({
+    target,
+    findings: [{ priority: 1, title: 'Retry', preview: { ...preview, ...options } }],
+  })
+
+  try {
+    await saveAudit(root, 'new-server', data({ unexpected: 'discarded' }))
+
+    const [saved] = await readAudits(root)
+
+    expect(saved.findings[0].preview).toEqual(preview)
+
+    for (const patch of [{ state: 'unknown' }, { width: 99 }, { width: 321.5 }, { width: 3000 }, { theme: 'invalid' }, { anchor: 'body' }]) {
+      await expect(saveAudit(root, 'invalid', data(patch))).rejects.toThrow('preview')
+    }
+
+    await expect(saveAudit(root, 'invalid', data({}, '/dashboard/team'))).rejects.toThrow('target')
+  } finally {
+    await $`rm -rf ${root}`
+  }
+})

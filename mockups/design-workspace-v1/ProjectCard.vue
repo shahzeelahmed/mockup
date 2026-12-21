@@ -1,5 +1,5 @@
 <template>
-  <article ref="card" class="project-card" :aria-label="project.title" :style="{ '--entry-delay': `${Math.min(index, 8) * 50}ms`, minHeight: visible ? undefined : `${height}px` }">
+  <article ref="card" class="project-card" :aria-label="project.title" :style="{ minHeight: visible ? undefined : `${height}px` }">
     <template v-if="visible">
     <a class="cover-link fade-in" :href="previewUrl(project.current)" :aria-label="`Open ${project.title} preview`" @click.prevent="$emit('preview', project.current)">
       <Preview :round="project.current" :theme="theme" />
@@ -30,7 +30,7 @@
         <Button icon="lucide-external-link" variant="ghost" size="sm" tooltip="Open live" :href="`/mockups/live/${project.current.slug}`" :aria-label="`Open ${project.title} live`" />
         <Dropdown :options="menu" align="end"><Button icon="lucide-ellipsis" variant="ghost" size="sm" :aria-label="`More options for ${project.title}`" /></Dropdown>
       </div>
-      <p class="project-meta"><span>Round {{ project.current.version }}</span><span class="meta-divider">·</span><span class="status-dot" :class="project.current.status" />{{ titleCase(project.current.status) }}<span v-if="project.current.selectedVariant" class="selected-variant">{{ project.current.selectedVariant }}</span><Button v-if="project.history.filter(round => round.built).length > 1" class="compare-link" size="xs" label="Compare" icon-left="lucide-columns-2" @click="$emit('compare', project)" /></p>
+      <p class="project-meta"><span>Round {{ project.current.version }}</span><span class="meta-divider" aria-hidden="true">·</span><span class="status-dot" :class="project.current.status" />{{ titleCase(project.current.status) }}<span v-if="project.current.selectedVariant" class="selected-variant">{{ project.current.selectedVariant }}</span><Button v-if="project.history.filter(round => round.built).length > 1" class="compare-link" size="xs" label="Compare" icon-left="lucide-columns-2" @click="$emit('compare', project)" /></p>
       <p class="project-description">{{ project.description }}</p>
     </div>
     </template>
@@ -41,7 +41,7 @@ import { computed, onMounted, onUnmounted, ref } from 'vue'
 import { Badge, Button, Dropdown, Popover } from 'frappe-ui'
 import Preview from './Preview.vue'
 import { previewUrl, titleCase } from './data'
-const props = defineProps({ project: { type: Object, required: true }, theme: { type: String, default: 'dark' }, index: { type: Number, default: 0 } })
+const props = defineProps({ project: { type: Object, required: true }, theme: { type: String, default: 'dark' } })
 const emit = defineEmits(['preview', 'compare', 'notes', 'command', 'delete'])
 const card = ref(null), visible = ref(false), height = ref(440)
 let observer

@@ -19,5 +19,28 @@ const watch = {
 
 const server = await createServer({ ...config, server: { host: '127.0.0.1', port: Number(port), strictPort: true, hmr: { clientPort: Number(port) }, fs: { allow: [root] }, watch } })
 
+const idleMs = 5 * 60 * 1000
+let timer
+let requests = 0
+
+const scheduleClose = () => {
+  clearTimeout(timer)
+  timer = setTimeout(async () => {
+    if (requests || server.ws.clients.size) return scheduleClose()
+
+    await server.close()
+  }, idleMs)
+}
+
+server.httpServer.on('request', (_, response) => {
+  requests++
+  response.once('close', () => {
+    requests--
+    scheduleClose()
+  })
+})
+server.ws.on('connection', (socket) => socket.once('close', scheduleClose))
+
 await server.listen()
+scheduleClose()
 console.log(`ready ${slug} ${port}`)

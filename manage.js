@@ -1,5 +1,7 @@
 import { $ } from 'bun'
 
+import { comparePublished } from './audit-comparison.js'
+import { startReview } from './audit-decisions.js'
 import { saveAudit } from './audits.js'
 import { saveInspo } from './inspos.js'
 import { checkRound, isGatedStatus, printCheck } from './round-check.js'
@@ -15,9 +17,9 @@ import {
 } from './workspace.js'
 
 const root = import.meta.dir
-const [command, slug, value] = Bun.argv.slice(2)
+const [command, slug, value, ...options] = Bun.argv.slice(2)
 const usage =
-  'Usage: bun manage.js index | fork <slug> <new-slug> | status <slug> <status> | inspo <slug> <metadata.json> | audit <slug> <audit.json> | check <slug> | accept <slug> <finding title> | delete <slug>'
+  'Usage: bun manage.js index | fork <slug> <new-slug> | status <slug> <status> | inspo <slug> <metadata.json> | review <reviewed.json> <draft.json> [...] | compare <previous> <current> <comparison.json> [--verify] | audit <slug> <reviewed.json> [--static] | check <slug> | accept <slug> <finding title> | delete <slug>'
 
 const designFile = (round) => `${root}/mockups/${round}/design.json`
 
@@ -54,6 +56,23 @@ const findRound = async () => {
   return round
 }
 
+if (command === 'compare') {
+  if (!options.length || options.length > 2 || (options.length === 2 && options[1] !== '--verify')) throw new Error(usage)
+
+  await comparePublished(root, slug, value, options[0], options[1] === '--verify')
+  process.exit(0)
+}
+
+if (command === 'review') {
+  if (!slug || !value) throw new Error('Usage: bun manage.js review <reviewed.json> <draft.json> [...]')
+
+  const report = await startReview(slug, [value, ...options])
+
+  console.log(`${report.findings.length} candidates in ${slug}. Keep each id. Choose keep, merge with into and reason, or dismiss with reason. Add manual findings with new ids and check links.`)
+  if (report.tasks) console.log(report.tasks.length + ' review tasks. Set status pass, issue, blocked or na with evidence. Link findings by id for issue only.')
+  process.exit(0)
+}
+
 await initializeMetadata(root)
 
 if (command === 'inspo') {
@@ -63,7 +82,17 @@ if (command === 'inspo') {
 } else if (command === 'audit') {
   if (!value) throw new Error('Usage: bun manage.js audit <slug> <audit.json>')
 
-  await saveAudit(root, slug, await Bun.file(value).json())
+  if (options.length && (options.length !== 1 || options[0] !== '--static')) throw new Error(usage)
+
+  const report = await Bun.file(value).json()
+
+  if (report.capture) throw new Error('Review the browser draft before publication.')
+
+  if (!report.review && !report.coverage && !options.includes('--static')) {
+    throw new Error('Start with bun manage.js review <new-file.json> <draft.json> [...] and resolve each candidate. For a standalone report without browser drafts, use --static.')
+  }
+
+  await saveAudit(root, slug, report)
 } else if (command === 'fork') {
   await forkRound(await findRound(), value)
 } else if (command === 'status') {

@@ -1,27 +1,31 @@
 <template>
-  <div class="design-workspace">
-    <header class="workspace-header">
-      <div class="workspace-heading"><h1><svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect width="24" height="24" rx="6" fill="currentColor" /><rect x="9" y="5.5" width="9.5" height="9.5" rx="2.5" fill="var(--surface-base)" fill-opacity=".4" /><rect x="5.5" y="9" width="9.5" height="9.5" rx="2.5" fill="var(--surface-base)" /></svg>Design workspace</h1><Tabs v-model="collection"><TabList variant="subtle" size="sm"><TabTrigger value="designs">Designs</TabTrigger><TabTrigger value="inspos">Inspos</TabTrigger><TabTrigger value="audits">Audits</TabTrigger></TabList></Tabs></div>
+  <div class="design-workspace flex flex-col gap-4 p-4">
+    <header class="workspace-header gap-4">
+      <div class="workspace-heading gap-4"><h1 class="text-lg-semibold text-ink-gray-9"><svg class="brand-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect width="24" height="24" rx="6" fill="currentColor" /><rect x="9" y="5.5" width="9.5" height="9.5" rx="2.5" fill="var(--surface-base)" fill-opacity=".4" /><rect x="5.5" y="9" width="9.5" height="9.5" rx="2.5" fill="var(--surface-base)" /></svg>Design workspace</h1><Tabs v-model="collection"><TabList variant="subtle" size="sm"><TabTrigger value="designs">Designs</TabTrigger><TabTrigger value="inspos">Inspos</TabTrigger><TabTrigger value="audits">Audits</TabTrigger></TabList></Tabs></div>
       <Tabs :model-value="theme" aria-label="Color theme" @update:model-value="setColorScheme"><TabList variant="subtle" size="sm"><TabTrigger value="dark"><template #prefix><span class="lucide-moon size-3.5" /></template>Dark</TabTrigger><TabTrigger value="light"><template #prefix><span class="lucide-sun size-3.5" /></template>Light</TabTrigger></TabList></Tabs>
     </header>
-    <main v-if="openAudit" class="workspace-main">
-      <AuditView :audit="openAudit" @back="closeAudit" />
+    <main v-if="simulating" class="workspace-main">
+      <SimulatorView :key="auditSlug" :audit="openAudit" :theme="theme" @back="closeAudit" @report="openReport" />
+    </main>
+    <main v-else-if="openAudit" class="workspace-main">
+      <AuditView :audit="openAudit" @back="closeAudit" @simulate="simulate" />
     </main>
 
     <main v-else class="workspace-main">
-      <div class="workspace-toolbar">
+      <div class="workspace-toolbar mb-4">
         <div class="search-control"><FormControl ref="searchInput" v-model="search" size="md" :placeholder="searchPlaceholder" aria-label="Search workspace"><template #prefix><span class="lucide-search size-4 text-ink-gray-5" /></template></FormControl></div>
+        <Button v-if="collection === 'audits'" variant="solid" icon-left="lucide-flask-conical" :label="'Simulate ' + profile.title" @click="simulate()" />
         <p class="workspace-count" role="status">{{ countLabel }}</p>
         <div v-if="collection === 'designs'" class="status-control"><FormControl v-model="status" type="select" size="md" :options="statusOptions" aria-label="Filter status" /></div>
         <div v-if="collection === 'designs'" class="sort-control"><FormControl v-model="sort" type="select" size="md" :options="sortOptions" aria-label="Sort projects" /></div>
       </div>
-      <div v-if="collection === 'designs' && visibleProjects.length" class="project-grid">
-        <ProjectCard v-for="(project, index) in visibleProjects" :key="project.id" :project="project" :theme="theme" :index="index" @preview="show('preview', $event)" @compare="show('compare', $event)" @notes="show('notes', $event)" @command="show('command', $event)" @delete="deleting = $event" />
+      <div v-if="collection === 'designs' && visibleProjects.length" v-gallery class="project-grid gap-4">
+        <ProjectCard v-for="project in visibleProjects" :key="project.id" :project="project" :theme="theme" @preview="show('preview', $event)" @compare="show('compare', $event)" @notes="show('notes', $event)" @command="show('command', $event)" @delete="deleting = $event" />
       </div>
-      <div v-else-if="collection === 'inspos' && visibleInspos.length" class="project-grid">
+      <div v-else-if="collection === 'inspos' && visibleInspos.length" v-gallery class="project-grid gap-4">
         <article v-for="inspo in visibleInspos" :key="inspo.slug" class="inspo-card"><a v-if="inspo.image" :href="inspoUrl(inspo)"><img :src="inspoUrl(inspo)" :alt="inspo.title" loading="lazy" /></a><div class="project-content"><h2>{{ inspo.title }}</h2><p>{{ inspo.notes }}</p><p class="inspo-tags">{{ inspo.tags?.join(' · ') }}</p><Button v-if="inspo.url" label="Open source" :href="inspo.url" variant="outline" /></div></article>
       </div>
-      <div v-else-if="collection === 'audits' && visibleAudits.length" class="project-grid">
+      <div v-else-if="collection === 'audits' && visibleAudits.length" v-gallery class="project-grid gap-4">
         <article v-for="audit in visibleAudits" :key="audit.slug" class="audit-card">
           <a :href="`/audits/${audit.slug}`" class="audit-card-link" @click.prevent="navigate('audits', audit.slug)">
             <img v-if="audit.screens.length" :src="auditCover(audit)" :alt="audit.title" loading="lazy" />
@@ -52,8 +56,11 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { Button, Dialog, FormControl, Tabs, TabList, TabTrigger, useColorScheme } from 'frappe-ui'
+import { hasPreview, profileFor, profiles } from '../../audit-scenarios.js'
 import AuditView from './AuditView.vue'
+import SimulatorView from './SimulatorView.vue'
 import ProjectCard from './ProjectCard.vue'
+import { vGallery } from './motion'
 import WorkspaceDialogs from './WorkspaceDialogs.vue'
 import { groupProjects, sortOptions, statusOptions } from './data'
 import snapshot from './snapshot.json'
@@ -61,6 +68,7 @@ import './workspace.css'
 const rounds = window.__DESIGN_ROUNDS__ || snapshot.rounds
 const inspos = window.__DESIGN_INSPOS__ || snapshot.inspos
 const audits = window.__DESIGN_AUDITS__ || snapshot.audits || []
+const profile = profiles[0]
 const { resolvedColorScheme: theme, setColorScheme } = useColorScheme()
 const collection = ref('designs'), search = ref(''), status = ref(''), dialogs = ref(null), searchInput = ref(null)
 const sort = ref(localStorage.getItem('design-workspace-sort') || 'newest')
@@ -90,13 +98,46 @@ collection.value = initialRoute.collection
 
 const openAudit = computed(() => audits.find(audit => audit.slug === auditSlug.value) || null)
 
+const isSimulation = () => {
+  const params = new URLSearchParams(location.search)
+
+  if (routeFromPath().collection !== 'audits') return false
+  if (openAudit.value) return hasPreview(openAudit.value) && !params.has('report')
+
+  return Boolean(profileFor(params.get('simulate')))
+}
+const simulating = ref(isSimulation())
+
+const simulate = (number) => {
+  const params = new URLSearchParams({ simulate: openAudit.value?.simulator ?? profile.id })
+
+  const preview = openAudit.value?.findings[number - 1]?.preview
+
+  if (preview) {
+    params.set('finding', number)
+    params.set('theme', preview.theme)
+  }
+
+  history.pushState(null, '', location.pathname + '?' + params)
+  simulating.value = true
+  window.scrollTo(0, 0)
+}
+
+const openReport = () => {
+  history.pushState(null, '', location.pathname + '?report')
+  simulating.value = false
+  window.scrollTo(0, 0)
+}
+
 const navigate = (name, slug = null) => {
   const path = name === 'designs' ? '/' : `/${name}${slug ? `/${slug}` : ''}`
 
-  if (location.pathname !== path) history.pushState(null, '', path)
+  if (location.pathname !== path || location.search) history.pushState(null, '', path)
 
   auditSlug.value = slug
   collection.value = name
+  simulating.value = isSimulation()
+  if (slug) window.scrollTo(0, 0)
 }
 
 const onPopState = () => {
@@ -104,6 +145,7 @@ const onPopState = () => {
 
   auditSlug.value = route.slug
   collection.value = route.collection
+  simulating.value = isSimulation()
 }
 
 const closeAudit = () => navigate('audits')
@@ -127,7 +169,7 @@ const countLabel = computed(() => {
 
 const emptyState = computed(() => {
   if (collection.value === 'inspos' && !inspos.length) return { icon: 'lucide-bookmark', title: 'A place for your inspiration', text: 'Share an image or link in chat and ask to save it as inspiration.' }
-  if (collection.value === 'audits' && !audits.length) return { icon: 'lucide-clipboard-check', title: 'No audits yet', text: 'Ask for a ui-design audit of a screen and it is saved here.' }
+  if (collection.value === 'audits' && !audits.length) return { icon: 'lucide-clipboard-check', title: 'No audits yet', text: 'Try the ' + profile.title + ' simulator or save a reviewed audit here.' }
 
   return { icon: 'lucide-search', title: 'No matches', text: 'Try another search or clear the filters.' }
 })

@@ -19,4 +19,11 @@ test('blocks open P1 and P2 findings, skipping references and accepted findings'
   const blocking = blockingFindings(results, { accepted: ['7 boxes of equal weight'] })
 
   expect(blocking.map((finding) => finding.title)).toEqual(['16 text nodes under 4.5:1 in dark'])
+
+  const designs = [...results, { label: '10 B · Ledger', isReference: false, audit: audit([[1, 'Clipped cost']]) }]
+
+  expect(blockingFindings(designs, { selectedVariant: 'V01' })).toHaveLength(2)
+  expect(blockingFindings(designs, { selectedVariant: 'B · Ledger' })[0].title).toBe('Clipped cost')
+  expect(() => blockingFindings(designs, { selectedVariant: 'V02' })).toThrow('found 0')
+  expect(() => blockingFindings(designs, { selectedVariant: 'Current' })).toThrow('No designs checked')
 })
