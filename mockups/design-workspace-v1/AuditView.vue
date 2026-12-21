@@ -100,7 +100,7 @@
 </template>
 
 <script setup>
-import { hasPreview } from '../../audit-scenarios.js'
+import { hasPreview } from '../../audit/scenarios.js'
 import AuditChecks from './AuditChecks.vue'
 import AuditMarker from './AuditMarker.vue'
 import FindingBadges from './FindingBadges.vue'

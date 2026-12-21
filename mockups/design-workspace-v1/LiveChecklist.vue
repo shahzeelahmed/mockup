@@ -1,7 +1,7 @@
 <script setup>
 import { computed } from 'vue'
 import { Button, HoverCard } from 'frappe-ui'
-import { ruleFor } from '../../audit-rules.js'
+import { ruleFor } from '../../audit/rules.js'
 import { iconOf, issuesOf, verdicts } from './checks'
 
 const props = defineProps({ results: Object, measuring: Boolean, findings: { type: Array, default: () => [] } })

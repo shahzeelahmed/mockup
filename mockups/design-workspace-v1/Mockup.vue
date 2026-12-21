@@ -56,7 +56,7 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { Button, Dialog, FormControl, Tabs, TabList, TabTrigger, useColorScheme } from 'frappe-ui'
-import { hasPreview, profileFor, profiles } from '../../audit-scenarios.js'
+import { hasPreview, profileFor, profiles } from '../../audit/scenarios.js'
 import AuditView from './AuditView.vue'
 import SimulatorView from './SimulatorView.vue'
 import ProjectCard from './ProjectCard.vue'

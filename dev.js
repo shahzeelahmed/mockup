@@ -1,16 +1,16 @@
 import { createServer } from 'vite'
 import http from 'node:http'
-import { profiles, simulatorPath } from './audit-scenarios.js'
-import { galleryPreview, previewFont, simulatorFile } from './simulator-cache.js'
-import { mockupConfig } from './config.js'
-import { trashRound, writeGallery } from './workspace.js'
+import { profiles, simulatorPath } from './audit/scenarios.js'
+import { galleryPreview, previewFont, simulatorFile } from './simulator/cache.js'
+import { mockupConfig } from './workspace/config.js'
+import { trashRound, writeGallery } from './workspace/rounds.js'
 const root = import.meta.dir
 const slug = Bun.argv[2] ?? 'design-workspace-v1'
 const galleryDir = `${root}/mockups/design-workspace-v1`
 const gallerySource = /\/mockups\/design-workspace-v1\/[^/]+\.(vue|js|css)$/
 
 const simulatorBuilds = new Map()
-const gallerySettings = ['audit-scenarios.js', 'simulator/profile.json', 'simulator/billing/profile.json', 'simulator/recorded/index.js', 'simulator/examples.js'].map((file) => root + '/' + file)
+const gallerySettings = ['audit/scenarios.js', 'simulator/profile.json', 'simulator/billing/profile.json', 'simulator/recorded/index.js', 'simulator/examples.js'].map((file) => root + '/' + file)
 
 const galleryStale = async () => {
   const built = Bun.file(`${root}/gallery.html`)
@@ -24,7 +24,7 @@ const galleryStale = async () => {
   return files.some(file => Bun.file(file).lastModified > built.lastModified)
 }
 
-const buildGallery = () => Bun.spawn(['bun', 'build-gallery.js'], { cwd: root, stdout: 'inherit', stderr: 'inherit' }).exited
+const buildGallery = () => Bun.spawn(['bun', 'workspace/build-gallery.js'], { cwd: root, stdout: 'inherit', stderr: 'inherit' }).exited
 
 let galleryTimer
 const port = Number(process.env.PORT ?? 4818)
@@ -35,7 +35,7 @@ const liveRounds = new Map()
 
 const startLiveRound = async (slug) => {
   const livePort = nextLivePort++
-  const child = Bun.spawn(['bun', 'live.js', slug, String(livePort)], { cwd: root, stdout: 'pipe', stderr: 'inherit' })
+  const child = Bun.spawn(['bun', 'workspace/live.js', slug, String(livePort)], { cwd: root, stdout: 'pipe', stderr: 'inherit' })
   const reader = child.stdout.getReader()
   const decoder = new TextDecoder()
 

@@ -15,3 +15,4 @@ mockups/design-workspace-v1/*.jpg
 mockups/design-workspace-v1/*.webp
 .drafts/
 simulator/recorded/*/recording.json
+audits/

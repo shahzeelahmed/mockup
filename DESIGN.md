@@ -185,7 +185,7 @@ Learned from real feedback across many rounds. These are what make a mockup look
   relevant states.
 - Save every round as a new `-vN` mockup; never overwrite earlier ones.
 - Mockup pages paint `html, body` with `--surface-base`, the same as the app and gallery. The workspace index.html sets no background, so a round must set it itself.
-- Scrollbars come from `global.css`: thin, hidden until hover. Rounds never restyle scrollbars or show native ones.
+- Scrollbars come from `workspace/global.css`: thin, hidden until hover. Rounds never restyle scrollbars or show native ones.
 - Small details get noticed: a 1 to 2px gap or seam is called out. Check joins at 3 to 4x
   zoom and reset the zoom afterwards.
 - "Implement it" during a mockup session means the mockup tool, unless the user says CRM/repo.

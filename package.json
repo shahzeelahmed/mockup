@@ -5,8 +5,8 @@
   "scripts": {
     "dev": "bun dev.js",
     "index": "bun manage.js index",
-    "simulator": "bun build-simulator.js",
-    "gallery": "bun build-gallery.js"
+    "simulator": "bun simulator/build.js",
+    "gallery": "bun workspace/build-gallery.js"
   },
   "dependencies": {
     "@vitejs/plugin-vue": "^6.0.10",

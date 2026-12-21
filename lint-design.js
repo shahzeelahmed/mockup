@@ -1,6 +1,6 @@
 import { Glob } from 'bun'
 
-import inkContrast from './ink-contrast.json'
+import inkContrast from './audit/ink-contrast.json'
 
 const sizes = '(?:2xs|xs|sm|base|md|lg|xl|2xl|3xl|4xl)'
 

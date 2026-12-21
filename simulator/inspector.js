@@ -1,6 +1,6 @@
 import { prepare, scroller as findScroller, targets } from 'simulated/page'
-import { measurePage } from '../audit-page.js'
-import { designChecklist } from '../audit-rules.js'
+import { measurePage } from '../audit/page.js'
+import { designChecklist } from '../audit/rules.js'
 import { channel, notify } from './channel'
 
 export const inspect = () => {

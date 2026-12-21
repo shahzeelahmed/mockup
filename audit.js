@@ -4,14 +4,14 @@ import { join } from 'node:path'
 import { parseArgs } from 'node:util'
 import { chromium } from 'playwright-core'
 
-import { captureFullPage, markUnnamedControls, probeInteractions, waitForContent, watchRequests, watchWarnings } from './audit-evidence.js'
-import { coverageGaps, failed, reviewGuide } from './audit-review.js'
-import { markVariants, measureAccessibility, measurePage, unlockScroll } from './audit-page.js'
-import { addSweep, recordCapture } from './audit-protocol.js'
-import { anchorFor, servePage, sweepPage } from './audit-sweep.js'
-import { loadFixtures, sampleFixtures } from './audit-simulation.js'
-import { buildAudit } from './audit-rules.js'
-import { compactSummary, printSummary } from './audit-report.js'
+import { captureFullPage, markUnnamedControls, probeInteractions, waitForContent, watchRequests, watchWarnings } from './audit/evidence.js'
+import { coverageGaps, failed, reviewGuide } from './audit/review.js'
+import { markVariants, measureAccessibility, measurePage, unlockScroll } from './audit/page.js'
+import { addSweep, recordCapture } from './audit/protocol.js'
+import { anchorFor, servePage, sweepPage } from './audit/sweep.js'
+import { loadFixtures, sampleFixtures } from './audit/simulation.js'
+import { buildAudit } from './audit/rules.js'
+import { compactSummary, printSummary } from './audit/report.js'
 
 const viewSizes = { 1440: 900, 1280: 800, 1024: 768, 768: 1024, 390: 844, 320: 640 }
 

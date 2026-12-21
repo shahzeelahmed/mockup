@@ -1,10 +1,10 @@
 import { $ } from 'bun'
 
-import { comparePublished } from './audit-comparison.js'
-import { startReview } from './audit-decisions.js'
-import { saveAudit } from './audits.js'
-import { saveInspo } from './inspos.js'
-import { checkRound, isGatedStatus, printCheck } from './round-check.js'
+import { comparePublished } from './audit/comparison.js'
+import { startReview } from './audit/decisions.js'
+import { saveAudit } from './audit/library.js'
+import { saveInspo } from './workspace/inspos.js'
+import { checkRound, isGatedStatus, printCheck } from './workspace/round-check.js'
 import {
   initializeMetadata,
   listDirectories,
@@ -14,7 +14,7 @@ import {
   validSlug,
   writeGallery,
   writeJson,
-} from './workspace.js'
+} from './workspace/rounds.js'
 
 const root = import.meta.dir
 const [command, slug, value, ...options] = Bun.argv.slice(2)

@@ -3,7 +3,7 @@ import { mkdir, readdir } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { join, relative } from 'node:path'
 import { parseArgs } from 'node:util'
-import { profiles } from './audit-scenarios.js'
+import { profiles } from './audit/scenarios.js'
 
 const root = import.meta.dir
 const dashboard = process.env.CENTRAL_DASHBOARD || join(homedir(), 'pilot/benches/test-bench/apps/central/dashboard')
@@ -159,7 +159,7 @@ const clickEverything = async (page) => {
 }
 
 const buildPreview = async (id) => {
-  const child = Bun.spawn(['bun', '--smol', 'build-simulator.js', id], { cwd: root, env: { ...process.env, RAYON_NUM_THREADS: '2' }, stdout: 'ignore', stderr: 'inherit' })
+  const child = Bun.spawn(['bun', '--smol', 'simulator/build.js', id], { cwd: root, env: { ...process.env, RAYON_NUM_THREADS: '2' }, stdout: 'ignore', stderr: 'inherit' })
 
   if (await child.exited) throw new Error('Could not build the preview for ' + id + '.')
 }

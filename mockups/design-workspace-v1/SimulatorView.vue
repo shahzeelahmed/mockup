@@ -7,7 +7,7 @@ import FindingBadges from './FindingBadges.vue'
 import LiveChecklist from './LiveChecklist.vue'
 import { forgetMarkers, vReveal, scrollBehavior } from './motion'
 import { examples } from '../../simulator/examples.js'
-import { profileFor, profiles, simulatorPath, sizes } from '../../audit-scenarios.js'
+import { profileFor, profiles, simulatorPath, sizes } from '../../audit/scenarios.js'
 
 const props = defineProps({ theme: String, audit: Object })
 const emit = defineEmits(['back', 'report'])
@@ -196,7 +196,7 @@ const load = async () => {
 
     if (active.value) selectPin(active.value)
   } catch {
-    error.value = 'The component preview is unavailable. Run bun build-simulator.js in ~/mockup to rebuild it.'
+    error.value = 'The component preview is unavailable. Run bun simulator/build.js in ~/mockup to rebuild it.'
   }
 }
 
