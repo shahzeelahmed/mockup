@@ -27,16 +27,16 @@ const maximized = ref(false), layout = ref('stack'), grid = ref(false)
 watchEffect(() => document.documentElement.classList.toggle('dialog-maximized', open.value && maximized.value))
 watchEffect(() => { if (!open.value) { maximized.value = false; layout.value = 'stack'; grid.value = false } })
 const gridStyle = `
-  [data-gallery-grid] :has(> figure), [data-gallery-layout='row'] :has(> figure) { display: grid !important; gap: 24px !important; max-width: none !important; }
-  [data-gallery-layout] figure > :not(figcaption) { zoom: var(--gallery-zoom, 1); }
-  [data-gallery-layout='stack']:not([data-gallery-grid]) :has(> figure) { max-width: 100%; }
-  [data-gallery-layout='stack'][data-gallery-grid] :has(> figure) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
-  [data-gallery-layout='stack'][data-gallery-grid] :has(> figure) > :not(figure) { grid-column: 1 / -1; }
-  [data-gallery-layout='row'] :has(> figure) { grid-template-columns: none !important; grid-auto-flow: column !important; grid-auto-columns: max-content; overflow-x: auto; }
-  [data-gallery-layout='row'] figure { width: 1200px; align-self: start; }
-  [data-gallery-layout='row'] figure:has(.app-twin, .board, [class~="w-[1440px]"], [data-lazy-placeholder]) { width: max-content; }
-  [data-gallery-layout='row'][data-gallery-grid] :has(> figure) { grid-template-rows: repeat(2, max-content); }
-  [data-gallery-layout='row'] :has(> figure) > :not(figure) { display: none !important; }
+  [data-gallery-grid] :has(> figure:not(figure figure)), [data-gallery-layout='row'] :has(> figure:not(figure figure)) { display: grid !important; gap: 24px !important; max-width: none !important; }
+  [data-gallery-layout] figure:not(figure figure) > :not(figcaption) { zoom: var(--gallery-zoom, 1); }
+  [data-gallery-layout='stack']:not([data-gallery-grid]) :has(> figure:not(figure figure)) { max-width: 100%; }
+  [data-gallery-layout='stack'][data-gallery-grid] :has(> figure:not(figure figure)) { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+  [data-gallery-layout='stack'][data-gallery-grid] :has(> figure:not(figure figure)) > :not(figure) { grid-column: 1 / -1; }
+  [data-gallery-layout='row'] :has(> figure:not(figure figure)) { grid-template-columns: none !important; grid-auto-flow: column !important; grid-auto-columns: max-content; overflow-x: auto; }
+  [data-gallery-layout='row'] figure:not(figure figure) { width: 1200px; align-self: start; }
+  [data-gallery-layout='row'] figure:not(figure figure):has(.app-twin, .board, [class~="w-[1440px]"], [data-lazy-placeholder]) { width: max-content; }
+  [data-gallery-layout='row'][data-gallery-grid] :has(> figure:not(figure figure)) { grid-template-rows: repeat(2, max-content); }
+  [data-gallery-layout='row'] :has(> figure:not(figure figure)) > :not(figure) { display: none !important; }
 `
 const frames = () => document.querySelectorAll('.full-preview, .comparison iframe')
 const paddingOf = element => {
@@ -72,7 +72,7 @@ function applyGrid(frame) {
   root.removeAttribute('data-gallery-grid')
   root.style.setProperty('--gallery-zoom', '1')
   const isPending = element => element.matches('[data-lazy-placeholder]') || !!element.querySelector('[data-lazy-placeholder]')
-  const figures = [...doc.querySelectorAll('figure')]
+  const figures = [...doc.querySelectorAll('figure:not(figure figure)')]
   const rendered = figures.filter(figure => !isPending(figure))
   if (!rendered.length) {
     frame.gridTries = (frame.gridTries ?? 0) + 1

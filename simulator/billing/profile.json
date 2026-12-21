@@ -1,0 +1,126 @@
+{
+  "id": "billing-overview",
+  "title": "Billing overview",
+  "target": "/dashboard/billing",
+  "template": "../../.dist/billing-overview.simulator.txt",
+  "folder": "simulator/billing",
+  "mock": [],
+  "initial": "overdue",
+  "beside": [
+    "breakdown",
+    "limits",
+    "subscriptions",
+    "month",
+    "footer",
+    "group",
+    "first-row"
+  ],
+  "anchors": [
+    "overdue",
+    "range",
+    "banner",
+    "month",
+    "bill",
+    "breakdown",
+    "tabs",
+    "shares",
+    "payments",
+    "wallet",
+    "payment-date",
+    "budget",
+    "subscriptions",
+    "search",
+    "filters",
+    "group",
+    "stop",
+    "columns",
+    "first-row",
+    "plan",
+    "menu",
+    "footer",
+    "spend",
+    "limits",
+    "tier",
+    "monthly",
+    "close",
+    "amount"
+  ],
+  "views": [
+    "dark-1440",
+    "light-390"
+  ],
+  "states": [
+    {
+      "value": "overdue",
+      "label": "Overdue invoice",
+      "description": "One August invoice is overdue and two stopped servers still cost money."
+    },
+    {
+      "value": "topup",
+      "label": "Top-up due",
+      "description": "No overdue invoice. The wallet is short before the payment date."
+    },
+    {
+      "value": "bill-fails",
+      "label": "Bill fails · 500",
+      "description": "Only the bill request fails. Everything else loads."
+    },
+    {
+      "value": "wallet-fails",
+      "label": "Wallet fails · 500",
+      "description": "Only the wallet balance request fails."
+    },
+    {
+      "value": "table-fails",
+      "label": "Subscriptions fail · 500",
+      "description": "Only the server subscriptions request fails."
+    },
+    {
+      "value": "alert-fails",
+      "label": "Budget alert fails · 500",
+      "description": "A budget alert of ₹2,500 is saved, but the request that reads it fails."
+    },
+    {
+      "value": "panel",
+      "label": "Wallet history open",
+      "description": "The side panel takes 384px from the page."
+    },
+    {
+      "value": "alert-form",
+      "label": "Budget alert open",
+      "description": "Type an amount to test the field. Saving is blocked."
+    },
+    {
+      "value": "small-share",
+      "label": "Very small charge",
+      "description": "One service costs ₹1 out of a ₹2,413.50 bill."
+    },
+    {
+      "value": "loading",
+      "label": "Slow replies · 6s",
+      "description": "Every request takes six seconds."
+    },
+    {
+      "value": "new-team",
+      "label": "New team",
+      "description": "Nothing is billed, saved or subscribed yet."
+    }
+  ],
+  "requests": {
+    "get_forecast": "bill estimate",
+    "list_subscriptions": "server list",
+    "get_cycle_costs": "subscription cost",
+    "get_metered_services": "service list",
+    "get_statement": "overdue invoice",
+    "list_payment_attempts": "payment attempts",
+    "get_credit_balance": "wallet balance",
+    "get_billing_settings": "budget alert",
+    "credit_ledger": "wallet history",
+    "get_trust_tier": "spending limit",
+    "get_next_payment": "next payment",
+    "get_spend_history": "spend history",
+    "get_topup_options": "top-up options",
+    "get_payment_schedule": "payment schedule",
+    "list_projects": "project list"
+  }
+}

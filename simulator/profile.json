@@ -1,0 +1,121 @@
+{
+  "id": "new-server",
+  "title": "New server",
+  "target": "/dashboard/servers/new",
+  "template": "../.dist/new-server.simulator.txt",
+  "folder": "simulator",
+  "mock": [
+    "useSession",
+    "useMyProfile",
+    "useServerMapData",
+    "useProvisioningAction",
+    "useCapabilities",
+    "useBillingSetup",
+    "useSupport"
+  ],
+  "initial": "region",
+  "beside": [
+    "retry",
+    "region"
+  ],
+  "anchors": [
+    "name",
+    "images",
+    "alert",
+    "retry",
+    "region",
+    "plan",
+    "map",
+    "summary",
+    "memory",
+    "create",
+    "pin",
+    "form",
+    "build",
+    "network",
+    "ssh",
+    "price"
+  ],
+  "views": [
+    "dark-1440"
+  ],
+  "states": [
+    {
+      "value": "normal",
+      "label": "Healthy catalog",
+      "description": "Choose an image, region and plan. Create server is intercepted locally.",
+      "views": [
+        "dark-1440",
+        "light-390",
+        "dark-1024",
+        "light-1280"
+      ]
+    },
+    {
+      "value": "region",
+      "label": "Region unavailable · 417",
+      "description": "The only region fails to load images. Switch to Apps to compare the error message."
+    },
+    {
+      "value": "loading",
+      "label": "Slow images · 6s",
+      "description": "Image responses take six seconds. Other requests complete normally.",
+      "wait": "input[maxlength]"
+    },
+    {
+      "value": "empty",
+      "label": "No regions",
+      "description": "The regions request succeeds with an empty list."
+    },
+    {
+      "value": "missing",
+      "label": "No image builds",
+      "description": "The selected image family has no builds."
+    },
+    {
+      "value": "denied",
+      "label": "Access denied · 403",
+      "description": "The catalog rejects the simulated team."
+    },
+    {
+      "value": "error",
+      "label": "Server error · 500",
+      "description": "Image and app requests return a server error."
+    },
+    {
+      "value": "offline",
+      "label": "Connection lost",
+      "description": "The connection drops after the region and image families load."
+    },
+    {
+      "value": "partial",
+      "label": "Plans fail · 500",
+      "description": "Images load normally. Only the plan request fails."
+    },
+    {
+      "value": "retry",
+      "label": "Recover on retry",
+      "description": "The first image request fails. Click Retry images to recover without losing the name."
+    },
+    {
+      "value": "capacity",
+      "label": "Region at capacity",
+      "description": "Paris has no room. Choose Mumbai or Virginia to load plans."
+    },
+    {
+      "value": "edge",
+      "label": "Long name & large price",
+      "description": "A long server name and a seven-digit plan price test how the summary fits.",
+      "views": [
+        "light-320",
+        "dark-390",
+        "light-1024"
+      ]
+    },
+    {
+      "value": "validation",
+      "label": "Required name",
+      "description": "A plan is selected with the name empty. Type a name to clear the error."
+    }
+  ]
+}

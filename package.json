@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "bun dev.js",
     "index": "bun manage.js index",
+    "simulator": "bun build-simulator.js",
     "gallery": "bun build-gallery.js"
   },
   "dependencies": {
